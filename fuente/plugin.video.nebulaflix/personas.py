@@ -23,8 +23,10 @@ ESQUEMA = ("CREATE TABLE IF NOT EXISTS persona (id INTEGER PRIMARY KEY, nombre T
 
 def preparar():
     """Copia la de serie la primera vez, y otra vez si la que trae el complemento es más nueva."""
+    from notas import quitar_si_esta_roto  # aquí, para que la búsqueda no tenga que cargarlo
     ruta = xbmcvfs.translatePath(RUTA)
     try:
+        quitar_si_esta_roto(ruta, "sale")
         sello = str(os.path.getsize(DE_SERIE)) if os.path.exists(DE_SERIE) else ""
         if os.path.exists(ruta):
             con = sqlite3.connect(ruta, timeout=20)
@@ -48,12 +50,12 @@ def buscar(texto, cuantas=6):
     """[(id, nombre, títulos)]: cada palabra tiene que ser el principio de una del nombre."""
     from adornos import simple
     palabras = simple(texto).split()
-    if len("".join(palabras)) < 4:
+    if len("".join(palabras)) < 3:
         return []
     donde = " AND ".join("instr(' ' || norm, ?)" for _ in palabras)
     filas = completo._leer(RUTA, f"SELECT id, nombre, titulos, norm FROM persona WHERE {donde} ORDER BY titulos DESC LIMIT 60", [" " + p for p in palabras])
     q = " ".join(palabras)
-    return [f[:3] for f in sorted(filas, key=lambda f: (f[3] != q, not f[3].startswith(q), -f[2]))[:cuantas]]
+    return [f[:3] for f in sorted(filas, key=lambda f: (f[3] != q, not f"{f[3]} ".startswith(q + " "), not f[3].startswith(q), -f[2]))[:cuantas]]
 
 
 def titulos(persona):

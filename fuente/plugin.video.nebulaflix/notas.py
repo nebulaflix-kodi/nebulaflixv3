@@ -45,10 +45,33 @@ def log(texto):
     xbmc.log(f"[plugin.video.nebulaflix] notas: {texto}", xbmc.LOGDEBUG)
 
 
+def quitar_si_esta_roto(ruta, tabla):
+    """Un apagón puede dejar el fichero a medias, y así no se arreglaría nunca: se quita para que se rehaga. Si solo está
+    ocupado, o no se puede leer ahora, no se toca."""
+    if not os.path.exists(ruta):
+        return
+    try:
+        con = sqlite3.connect(ruta, timeout=20)
+        try:
+            if con.execute("PRAGMA quick_check(1)").fetchone()[0] == "ok" and con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (tabla,)).fetchone():
+                return
+        finally:
+            con.close()
+    except sqlite3.OperationalError:
+        return
+    except sqlite3.DatabaseError:
+        pass
+    xbmc.log(f"[plugin.video.nebulaflix] {os.path.basename(ruta)} estaba dañado: se hace otra vez", xbmc.LOGWARNING)
+    for sobra in (ruta + "-journal", ruta):
+        if os.path.exists(sobra):
+            os.remove(sobra)
+
+
 def preparar(version):
     """La primera vez copia las notas que trae el complemento; al actualizarlo, incorpora las que sean más nuevas."""
     ruta = _ruta()
     try:
+        quitar_si_esta_roto(ruta, "notas")
         if os.path.exists(CLAVE_DE_SERIE):  # se queda en el equipo, fuera del complemento, para que ninguna actualización la pierda
             shutil.copyfile(CLAVE_DE_SERIE, xbmcvfs.translatePath(CARPETA + "clave.txt"))
         if not os.path.exists(DE_SERIE):  # versión pública instalada desde cero: se empieza sin notas y se van pidiendo

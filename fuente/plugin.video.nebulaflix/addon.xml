@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.nebulaflix" name="NebulaFlix · Filas" version="5.1.1" provider-name="NebulaFlix">
+<addon id="plugin.video.nebulaflix" name="NebulaFlix · Filas" version="5.1.2" provider-name="NebulaFlix">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="plugin.video.nebula" version="0.1.0"/>
