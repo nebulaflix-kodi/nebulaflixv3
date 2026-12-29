@@ -1401,7 +1401,7 @@
 			<visible>!Window.Is(home)</visible>
 		</control>
 		<control type="label">
-			<label>Nebula v: $INFO[System.AddonVersion(plugin.video.nebula)] · Filas v: $INFO[System.AddonVersion(plugin.video.nebulaflix)]</label>
+			<label>Nebula v: $INFO[System.AddonVersion(plugin.video.nebula)] · Filas v: $INFO[Window(home).Property(NebulaFlix.Codigo)]</label>
 			<font>font15_title</font>
 			<left>80</left>
 			<top>60r</top>

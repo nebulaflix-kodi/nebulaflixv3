@@ -28,7 +28,7 @@ COLUMNAS = "t.id, t.media_type, t.title, t.year, t.genres, t.poster, t.rating, t
 
 
 def populares():
-    return completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE links > 0 AND poster != '' AND category != 'Anime'"
+    return completo._leer(completo.CATALOG, f"SELECT {COLUMNAS}, t.release_date FROM rb_titles t WHERE links > 0 AND poster != '' AND category != 'Anime'"
                           " AND year >= strftime('%Y', 'now') - 2 ORDER BY popularity DESC LIMIT 30", (), .1)
 
 
@@ -42,12 +42,12 @@ def buscar(texto):
     donde = " AND ".join("(instr(s.title_norm, ?) OR instr(s.orig_norm, ?) OR instr(s.coll_norm, ?))" for _ in palabras)
     args = [p for p in palabras for _ in range(3)]
     filas = completo._leer(
-        completo.CATALOG, f"SELECT {COLUMNAS}, s.title_norm, s.orig_norm, s.title_compact, s.orig_compact, s.coll_norm FROM _nebula_search s"
+        completo.CATALOG, f"SELECT {COLUMNAS}, s.title_norm, s.orig_norm, s.title_compact, s.orig_compact, s.coll_norm, t.release_date FROM _nebula_search s"
         f" JOIN rb_titles t ON t.id = s.title_id WHERE t.links > 0 AND (({donde}) OR instr(s.title_compact, ?) OR instr(s.orig_compact, ?))"
         , [*args, junto, junto], .1)
     if filas == [] and len(junto) > 2:  # catálogo sin índice todavía
-        filas = completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE links > 0 AND title LIKE ? LIMIT 200", (f"%{texto.strip()}%",), .1)
-        filas = filas and [(*f, simple(f[2] or ""), "", simple(f[2] or "").replace(" ", ""), "", "") for f in filas]
+        filas = completo._leer(completo.CATALOG, f"SELECT {COLUMNAS}, t.release_date FROM rb_titles t WHERE links > 0 AND title LIKE ? LIMIT 200", (f"%{texto.strip()}%",), .1)
+        filas = filas and [(*f[:-1], simple(f[2] or ""), "", simple(f[2] or "").replace(" ", ""), "", "", f[-1]) for f in filas]
     if filas is None:
         return None
 
@@ -195,7 +195,7 @@ class Buscar(xbmcgui.WindowXMLDialog):
         ids, filas = [t for t, _ in ids], []
         for n in range(0, len(ids), 400):
             trozo = ids[n:n + 400]
-            r = completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE id IN ({','.join('?' * len(trozo))})", trozo, .1)
+            r = completo._leer(completo.CATALOG, f"SELECT {COLUMNAS}, t.release_date FROM rb_titles t WHERE id IN ({','.join('?' * len(trozo))})", trozo, .1)
             if r is None:
                 return None
             filas += r

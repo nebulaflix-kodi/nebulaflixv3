@@ -1,6 +1,7 @@
 # Cambios
 
-- **Skin 6.1.3 y Filas 5.1.3:** la búsqueda y «Filtrar» ya no se quedan paradas mientras Nebula actualiza su catálogo: lo dicen, los actores salen igual y los títulos aparecen solos al terminar.
+- **Skin 6.1.4 y Filas 5.1.4:** la fecha de estreno completa en lugar del año; si se reinstala el mismo zip a mano, la skin ya no deja de actualizarse sola; la versión de Filas se ve bien sin reiniciar Kodi.
+- Skin 6.1.3 y Filas 5.1.3: la búsqueda y «Filtrar» ya no se quedan paradas mientras Nebula actualiza su catálogo: lo dicen, los actores salen igual y los títulos aparecen solos al terminar.
 - Skin 6.1.2 y Filas 5.1.2: si un apagón daña el fichero de actores o el de notas, se rehace solo al arrancar (antes los actores dejaban de salir en la búsqueda); los actores salen ya con tres letras.
 - Skin 6.1.1 y Filas 5.1.1: en Kodi 22 vuelve a seguir donde se dejó; abrir una serie ya no espera mientras Nebula actualiza su catálogo; tráiler en español también con TMDB Helper 5; un fallo suelto ya no para el servicio; el temporizador no apaga al despertar de una suspensión, y vale también para vídeos de otros complementos.
 - Skin 6.1.0 y Filas 5.1.0: calendario, logotipos y fotos también con TMDB Helper 5; el calendario pasa al menú contextual de las series y mira en el momento las fechas que falten; «Filtrar» pasa a un icono junto a la lupa; elegir versión, en una sola ventana; fuera «Hibernar».

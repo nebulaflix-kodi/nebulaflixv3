@@ -62,7 +62,7 @@ class Catalogo:
 
     def __init__(self, tipo):
         self.titulos = _catalogo(
-            "SELECT id, media_type, title, year, genres, poster, rating, popularity, duration_sec, tmdb_id FROM rb_titles"
+            "SELECT id, media_type, title, year, genres, poster, rating, popularity, duration_sec, tmdb_id, release_date FROM rb_titles"
             f" WHERE links > 0 AND poster != '' AND {TIPOS[tipo][1]} ORDER BY popularity DESC")
         no = gustos.ocultos()
         self.titulos = [f for f in self.titulos if str(f[0]) not in no]

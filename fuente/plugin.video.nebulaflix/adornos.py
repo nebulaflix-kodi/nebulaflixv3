@@ -31,6 +31,14 @@ def duracion(segundos):
     return f"{h} h {m} min" if h and m else f"{h} h" if h else f"{m} min" if m else ""
 
 
+def estreno(fecha, ano):
+    """La fecha de estreno en números (04/03/2026). Si falta, no cuadra con el año o es un 1 de enero, que suele ser relleno, solo el año."""
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)", str(fecha or ""))
+    if m and m[1] == str(ano) and "00" not in m.groups()[1:] and m.groups()[1:] != ("01", "01"):
+        return f"{m[3]}/{m[2]}/{m[1]}"
+    return str(ano or "")
+
+
 def calidad(datos):
     return next((d for d in datos if re.match(r"^(4K|2160p|1080p|720p|SD|DVD|HD)", d)), "")
 
@@ -59,7 +67,7 @@ def basico(t):
         p["nbq"] = q.replace("2160p", "4K")
     linea = []
     if i.get("year"):
-        linea.append(str(i["year"]))
+        linea.append(estreno(i.get("premiered"), i["year"]))
     dur = duracion(i.get("runtime")) or next((d for d in datos if re.match(r"^\d+ (?:h|min)", d)), "")
     if dur:
         linea.append(dur)

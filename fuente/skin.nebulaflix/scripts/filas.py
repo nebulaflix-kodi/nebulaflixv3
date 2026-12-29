@@ -4,12 +4,14 @@
 Se ejecuta al cargar el Inicio, una vez por sesión de Kodi y por versión de la skin. Si el complemento no está instalado,
 está desactivado o es más viejo que el que trae la skin, lo copia a la carpeta de complementos,
 lo activa y hace que las filas del Inicio se vuelvan a cargar.
+Con «origen» solo repone de qué repositorio viene la skin: se lo pide el servicio cuando ve que falta.
 """
 import glob
 import json
 import os
 import shutil
 import sqlite3
+import sys
 import time
 import xml.etree.ElementTree as ET
 
@@ -134,4 +136,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "origen" in sys.argv[1:]:
+        if poner_origen():
+            xbmc.executebuiltin("UpdateLocalAddons", True)
+    else:
+        main()

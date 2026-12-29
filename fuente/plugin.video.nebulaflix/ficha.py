@@ -39,7 +39,7 @@ def parecidos(d, cuantos=24):
     if not generos and not saga:
         return []
     filas = completo._leer(
-        completo.CATALOG, "SELECT id, media_type, title, year, genres, poster, rating, popularity, duration_sec, collection FROM rb_titles"
+        completo.CATALOG, "SELECT id, media_type, title, year, genres, poster, rating, popularity, duration_sec, collection, release_date FROM rb_titles"
         " WHERE media_type = ? AND category = ? AND links > 0 AND id != ? AND poster != '' AND (genres LIKE ? OR collection = ?)",
         ("series" if d["serie"] else "movie", d["categoria"], int(d["id"]), f"%{generos[0] if generos else '¬'}%", saga or "¬"))
     ano = int(d["ano"] or 0)
@@ -56,10 +56,10 @@ def parecidos(d, cuantos=24):
 
 
 def elemento(f):
-    """Una carátula: (id, tipo, título, año, géneros, póster, nota, popularidad, duración…)."""
+    """Una carátula: (id, tipo, título, año, géneros, póster, nota, popularidad, duración… y, lo último, la fecha de estreno)."""
     li = xbmcgui.ListItem(f[2] or "", offscreen=True)
     poster = completo._img(f[5], "w500") if f[5] else ""
-    linea = [str(f[3])] if f[3] else []
+    linea = [adornos.estreno(f[-1], f[3])] if f[3] else []
     if f[1] == "movie" and f[8]:
         linea.append(adornos.duracion(f[8]))
     if f[4]:

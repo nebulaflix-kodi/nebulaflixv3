@@ -676,7 +676,7 @@ def ficha_catalogo(tid):
         log(f"No se pudo leer la ficha: {exc}", xbmc.LOGDEBUG)
         return {}
     serie = r[0] != "movie"
-    linea = [str(r[2])] if r[2] else []
+    linea = [adornos.estreno(r[13], r[2])] if r[2] else []
     if serie:
         linea += [f"{caps[0]} temporada{'s' if caps[0] != 1 else ''}", f"{caps[1]} capítulos"] if caps[0] else []
     elif r[8]:

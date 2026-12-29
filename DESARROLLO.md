@@ -2,7 +2,7 @@
 
 Para quien siga con el proyecto, sea una persona o una IA, sin saber nada de él. Qué es, cómo funciona por dentro, por qué está hecho así, cómo se prueba, cómo se publica y qué queda. Lo que ve quien usa la skin está en [README.md](README.md); lo que trajo cada versión, en [CAMBIOS.md](CAMBIOS.md).
 
-Versión descrita: skin 6.1.3, Filas 5.1.3, repositorio 1.0.0.
+Versión descrita: skin 6.1.4, Filas 5.1.4, repositorio 1.0.0.
 
 **Índice:** [1. Reglas](#1-reglas-del-proyecto) · [2. Qué es](#2-qué-es-y-de-qué-piezas-consta) · [3. Carpetas](#3-carpetas) · [4. Empezar](#4-empezar-en-cinco-minutos) · [5. Las filas](#5-cómo-funcionan-las-filas) · [6. La skin](#6-la-skin) · [7. Filas, módulo a módulo](#7-nebulaflix--filas-módulo-a-módulo) · [8. Reproducir y seguir](#8-reproducir-y-seguir-donde-se-dejó) · [9. Nebula](#9-lo-que-se-usa-de-nebula) · [10. TMDB, MDBList e IMDb](#10-tmdb-helper-mdblist-e-imdb) · [11. Instalación y actualización](#11-instalación-y-actualización-automática) · [12. Publicar](#12-publicar-una-versión) · [13. Pruebas](#13-pruebas) · [14. Trampas](#14-trampas-ya-pagadas) · [15. Pendiente](#15-qué-queda) · [16. Historia](#16-historia)
 
@@ -63,7 +63,7 @@ fuente/
 
 ```bash
 python fuente/revisar.py                          # «Todo bien.»
-python fuente/publicar.py --privado ~/salida      # hace ~/salida/NebulaFlix-6.1.3.zip, para instalarlo a mano
+python fuente/publicar.py --privado ~/salida      # hace ~/salida/NebulaFlix-6.1.4.zip, para instalarlo a mano
 ```
 
 - **Cambiar un texto o una posición:** el XML está en `fuente/skin.nebulaflix/xml/`. Con Kodi abierto, la orden `ReloadSkin()` lo relee.
@@ -236,7 +236,7 @@ Si se pierden, están dentro del último zip privado, en `resources/filas/plugin
 1. Al cargar el Inicio, si Filas o el repositorio faltan o Filas no es la versión que pone en `Home.xml`, se ejecuta `scripts/filas.py`.
 2. Copia los complementos a `special://home/addons`, con `addon.xml` **lo último**: si se va la luz a medias, la próxima vez se repite.
 3. Los activa y, si seguía en marcha el servicio antiguo (`NebulaFlix.Codigo`), lo reinicia.
-4. Apunta en `Addons*.db` que la skin viene de `repository.nebulaflix`. Sin eso, Kodi no busca actualizaciones de lo que se instaló con un zip.
+4. Apunta en `Addons*.db` que la skin viene de `repository.nebulaflix`. Sin eso, Kodi no busca actualizaciones de lo que se instaló con un zip. Si alguien reinstala a mano el mismo zip, Kodi lo borra y el paso 1 no se repite: por eso el servicio lo mira al arrancar y cada diez minutos (`vigilar_origen`).
 
 Kodi mira el repositorio una vez al día, y no actualiza mientras se ve algo. Tiene que estar en «Instalar actualizaciones automáticamente», que es como viene. Las versiones públicas no llevan clave ni datos, pero en el equipo se conservan.
 
@@ -308,6 +308,7 @@ Repetir lo importante en las dos versiones de Kodi. En el registro, los errores 
 - **Suspender el aparato:** al despertar han pasado horas de golpe. Todo lo que dependa de la hora tiene que contar con eso.
 - **Un fichero sqlite puede quedar dañado tras un apagón** y no se arregla solo: al arrancar, `notas.quitar_si_esta_roto()` comprueba `notas.sqlite` y `personas.sqlite` y quita el que esté mal para que se rehaga. Lo comprueba `ficheros_rotos.py`.
 - **GitHub guarda también los «404».** Si alguien pide un archivo antes de que exista, `raw.githubusercontent.com` puede seguir diciendo que no existe durante horas, solo en algunas zonas y solo en la versión comprimida (la que pide Kodi). No hay que pedir direcciones de algo que aún no se ha publicado. `refs/heads/main` en vez de `main` es otra dirección para lo mismo y sirve para comprobar.
+- **`System.AddonVersion` se queda con el número antiguo** si el complemento se actualiza con Kodi abierto: la versión de Filas que se enseña es `NebulaFlix.Codigo`, la del servicio en marcha.
 - **No apuntar un fallo de red como «no hay».** Pasó con los logotipos: dos meses sin volver a mirar.
 - **Al salir de una lista mientras se está cargando**, Kodi cancela la petición y puede acabar en la raíz de Vídeos. Lo que se recarga solo se deja preparado antes y espera a que nadie toque el mando.
 - **El JSON-RPC por TCP tiene un fallo propio:** si un cliente se conecta y desconecta a la vez que Kodi envía un aviso, Kodi se cierra. Por eso `rpc.py` mantiene una sola conexión.
@@ -319,6 +320,12 @@ Repetir lo importante en las dos versiones de Kodi. En el registro, los errores 
 - Con un servicio de enlaces de verdad y en LibreELEC real. Todo lo probado usa vídeo falso.
 - Reanudar tras un apagón en Kodi 22 (en Kodi 21 sí).
 - Audio, HDR y cambio de frecuencia: la jaula no tiene.
+
+**Para la próxima versión (6.1.5)**
+
+Las peticiones se van acumulando aquí durante unos días. No se programa ni se publica hasta que el dueño del proyecto lo autorice.
+
+- Nada por ahora.
 
 **Fallos conocidos, menores**
 
@@ -341,6 +348,6 @@ Repetir lo importante en las dos versiones de Kodi. En el registro, los errores 
 - **5.2:** textos apoyados abajo, «Quedan N capítulos», «¿Seguís ahí?», salvapantallas OLED.
 - **5.3:** seguir donde se dejó, reconexión, botón «Siguiente episodio», una sola fila viva (de 18 procesos a 3).
 - **6.0:** filtros, personas, calendario, «No me interesa», etiquetas de audio, versiones, temporizador, logotipos, actualización automática.
-- **6.1:** búsqueda y filtros que no se paran, reparación de ficheros dañados, TMDB Helper 5, ventana de versiones única, filtro en el menú y auditoría completa en Kodi 21 y 22.
+- **6.1:** fecha de estreno completa, búsqueda y filtros que no se paran, reparación de ficheros dañados, TMDB Helper 5, ventana de versiones única, filtro en el menú y auditoría completa en Kodi 21 y 22.
 
 El detalle, en [CAMBIOS.md](CAMBIOS.md).

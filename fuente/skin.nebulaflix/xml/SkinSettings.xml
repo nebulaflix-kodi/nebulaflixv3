@@ -1290,7 +1290,7 @@
 					<textcolor>encabezadosSettings</textcolor>			
 				</control>
 				<control type="label" id="91021">
-					<label>	Versión $INFO[System.AddonVersion(plugin.video.nebulaflix)]</label>
+					<label>	Versión $INFO[Window(home).Property(NebulaFlix.Codigo)]</label>
 					<focusedcolor>button_focus</focusedcolor>
 					<include content="DefaultSettingButton">
 						<param name="texture" value="noop"/>

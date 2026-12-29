@@ -12,6 +12,7 @@
 import json
 import os
 import re
+import sqlite3
 import sys
 import threading
 import time
@@ -49,6 +50,7 @@ CATALOG_EVERY = 3600
 NOTAS_EVERY = 6 * 3600
 WARM_EVERY = 1800  # cada media hora se vuelven a pedir en segundo plano las filas que van a caducar
 POLL = 2
+ORIGEN_EVERY = 600
 WARM_ESPERA = 10  # al arrancar, primero el Inicio
 CALMA = 5  # segundos sin que la skin pida ninguna fila antes de seguir precargando
 A_LA_VEZ = 3  # carátulas que se descargan a la vez
@@ -294,6 +296,26 @@ def estrenar_version(version):
         fh.write(version)
 
 
+def vigilar_origen():
+    """Al instalar un zip a mano, Kodi olvida de qué repositorio viene la skin y deja de actualizarla sola. Si ha pasado, se le vuelve
+    a apuntar (scripts/filas.py)."""
+    carpeta = xbmcvfs.translatePath("special://database/")
+    bases = [carpeta + n for n in os.listdir(carpeta) if re.fullmatch(r"Addons\d+\.db", n)]
+    guion = "special://home/addons/skin.nebulaflix/scripts/filas.py"
+    if not bases or not xbmcvfs.exists(guion):
+        return
+    con = sqlite3.connect(f"file:{max(bases, key=os.path.getmtime)}?mode=ro", uri=True, timeout=2)
+    try:
+        fila = con.execute("SELECT origin FROM installed WHERE addonID = 'skin.nebulaflix'").fetchone()
+    except sqlite3.OperationalError:  # Kodi está escribiendo: la próxima vez
+        return
+    finally:
+        con.close()
+    if fila and fila[0] != "repository.nebulaflix":
+        xbmc.log("[plugin.video.nebulaflix] la skin no tenía apuntado su repositorio", xbmc.LOGINFO)
+        xbmc.executebuiltin(f"RunScript({guion},origen)")
+
+
 def ofrecer_helper(mon, player):
     """Una sola vez, si falta TMDB Helper: de él salen el calendario, los logotipos y las caras. Kodi lo tiene en su repositorio."""
     marca = rapidas.carpeta() + "helper.txt"
@@ -330,6 +352,7 @@ def main():
     con_cuidado(personas.preparar)
     last_notas, hilo_notas = time.time() - NOTAS_EVERY + 180, None  # la primera tanda, a los tres minutos
     seguir_series()
+    last_origen = time.time() - ORIGEN_EVERY + 20
     con_cuidado(gustos.pintar_lista)
     try:
         salvapantallas.estrenar(rapidas.carpeta())
@@ -406,6 +429,9 @@ def main():
                 last_notas = now
                 hilo_notas = threading.Thread(target=de_fuera, args=(mon, player), daemon=True)
                 hilo_notas.start()
+            if now - last_origen >= ORIGEN_EVERY and not player.isPlaying():
+                last_origen = now
+                con_cuidado(vigilar_origen)
             if now - last_mtime >= 30:  # ¿ha actualizado Nebula su catálogo? Se renuevan las filas ya, no a la media hora
                 last_mtime, mtime = now, cache.catalog_mtime()
                 if mtime != catalogo and not cache.nebula_busy():
