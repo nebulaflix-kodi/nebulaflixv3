@@ -98,6 +98,7 @@ c += f'''<control type="button" id="3210">
 c += txt(684, 40, 1150, 50, "$INFO[Window.Property(cuantos)]", "nb_fila")
 c += txt(684, 88, 1150, 36, "$INFO[Window.Property(puestos)]", "nb_menor", "FF9A9AA2")
 c += txt(684, 150, 1000, 80, "Quita alguno de los filtros marcados para ver más títulos.", "nb_texto", "FFB0B0B0", "!String.IsEmpty(Window.Property(nada))", tipo="textbox")
+c += txt(684, 150, 1000, 80, "$INFO[Window.Property(espera)]", "nb_texto", "FFB0B0B0", "!String.IsEmpty(Window.Property(espera))", tipo="textbox")
 c += panel(3100, 672, 140, 1240, 940, 3201)
 ventana("script-nebulaflix-filtros.xml", 3201, c, titulo="Filtrar el catálogo. La lleva NebulaFlix · Filas: filtros.py")
 

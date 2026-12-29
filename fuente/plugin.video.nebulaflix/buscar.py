@@ -29,11 +29,11 @@ COLUMNAS = "t.id, t.media_type, t.title, t.year, t.genres, t.poster, t.rating, t
 
 def populares():
     return completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE links > 0 AND poster != '' AND category != 'Anime'"
-                          " AND year >= strftime('%Y', 'now') - 2 ORDER BY popularity DESC LIMIT 30", ())
+                          " AND year >= strftime('%Y', 'now') - 2 ORDER BY popularity DESC LIMIT 30", (), .1)
 
 
 def buscar(texto):
-    """Primero lo que empieza así; luego, lo que tiene una palabra que empieza así; luego, lo que lo contiene."""
+    """Primero lo que empieza así; luego, lo que tiene una palabra que empieza así; luego, lo que lo contiene. None: el catálogo está ocupado."""
     q = simple(texto)
     if not q:
         return populares()
@@ -44,10 +44,12 @@ def buscar(texto):
     filas = completo._leer(
         completo.CATALOG, f"SELECT {COLUMNAS}, s.title_norm, s.orig_norm, s.title_compact, s.orig_compact, s.coll_norm FROM _nebula_search s"
         f" JOIN rb_titles t ON t.id = s.title_id WHERE t.links > 0 AND (({donde}) OR instr(s.title_compact, ?) OR instr(s.orig_compact, ?))"
-        , [*args, junto, junto])
-    if not filas and len(junto) > 2:  # catálogo sin índice todavía
-        filas = [(*f, simple(f[2] or ""), "", simple(f[2] or "").replace(" ", ""), "", "") for f in completo._leer(
-            completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE links > 0 AND title LIKE ? LIMIT 200", (f"%{texto.strip()}%",))]
+        , [*args, junto, junto], .1)
+    if filas == [] and len(junto) > 2:  # catálogo sin índice todavía
+        filas = completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE links > 0 AND title LIKE ? LIMIT 200", (f"%{texto.strip()}%",), .1)
+        filas = filas and [(*f, simple(f[2] or ""), "", simple(f[2] or "").replace(" ", ""), "", "") for f in filas]
+    if filas is None:
+        return None
 
     def puntos(f):
         mejor = 0
@@ -108,6 +110,7 @@ class Buscar(xbmcgui.WindowXMLDialog):
         super().__init__()
         self.lista, self.hecha, self.ids, self.orden, self.abierta, self.ver = False, None, None, None, True, None
         self.gente, self.persona, self.hilo = [], None, None
+        self.luego = 0  # el catálogo estaba ocupado: cuándo volver a mirar
 
     def onInit(self):
         if self.lista:
@@ -138,16 +141,20 @@ class Buscar(xbmcgui.WindowXMLDialog):
                 self.abierta = False
                 self.close()
             return
-        if self.persona:
-            (pid, nombre, _), self.persona = self.persona, None
-            self.pintar(self.de_persona(pid), nombre)
-            return
         t = self.texto()
-        if t == self.hecha:
+        if self.luego and t == self.hecha and time.time() < self.luego:
             return
-        self.hecha = t
+        if self.persona and t == self.hecha:
+            filas = self.de_persona(self.persona[0])
+            if not self.ocupado(filas):
+                (_, nombre, _), self.persona = self.persona, None
+                self.pintar(filas, nombre)
+            return
+        if t == self.hecha and not self.luego:
+            return
+        self.hecha, self.persona = t, None
         filas, gente = buscar(t), personas.buscar(t)
-        if filas or not gente:
+        if not self.ocupado(filas) and (filas or not gente):
             self.pintar(filas)
         if gente != self.gente:
             self.gente = gente
@@ -158,19 +165,40 @@ class Buscar(xbmcgui.WindowXMLDialog):
                 li.setProperty("cuantos", f"{n} título{'s' if n != 1 else ''}")
                 c.addItem(li)
             self.setProperty("gente", "1" if gente else "")
-            if gente and not filas:  # ningún título se llama así: los de la primera persona
-                self.persona = gente[0]
             if gente:
                 self.hilo = threading.Thread(target=poner_fotos, args=(self, gente), daemon=True)
                 self.hilo.start()
+        if gente and filas == []:  # ningún título se llama así: los de la primera persona
+            self.persona = gente[0]
+
+    def ocupado(self, filas):
+        """Si Nebula está escribiendo en su catálogo: se dice, las personas salen igual y se mira otra vez en un segundo."""
+        if filas is not None:
+            if self.luego:
+                self.luego = 0
+                self.setProperty("espera", "")
+            return False
+        if not self.luego:
+            self.pintar([])
+            self.setProperty("espera", completo.ACTUALIZANDO)
+        self.setProperty("nada", "")
+        self.setProperty("cuantos", "Un momento…")
+        self.setProperty("escrito", "1" if simple(self.hecha or "") else "")
+        self.luego = time.time() + 1
+        return True
 
     @staticmethod
     def de_persona(pid):
-        ids = [t for t, _ in personas.titulos(pid)]
-        filas = []
+        ids = personas.titulos(pid)
+        if ids is None:
+            return None
+        ids, filas = [t for t, _ in ids], []
         for n in range(0, len(ids), 400):
             trozo = ids[n:n + 400]
-            filas += completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE id IN ({','.join('?' * len(trozo))})", trozo)
+            r = completo._leer(completo.CATALOG, f"SELECT {COLUMNAS} FROM rb_titles t WHERE id IN ({','.join('?' * len(trozo))})", trozo, .1)
+            if r is None:
+                return None
+            filas += r
         return sorted(filas, key=lambda f: -float(f[7] or 0))[:120]
 
     def pintar(self, filas, persona=""):

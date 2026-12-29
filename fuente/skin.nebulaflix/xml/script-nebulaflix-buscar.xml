@@ -267,6 +267,17 @@
 			<label>Prueba con menos letras o con el título original. En «Más opciones» está la búsqueda completa de Nebula.</label>
 			<visible>!String.IsEmpty(Window.Property(nada))</visible>
 		</control>
+		<control type="textbox">
+			<left>660</left>
+			<animation effect="slide" end="0,264" time="0" condition="!String.IsEmpty(Window.Property(gente))">Conditional</animation>
+			<top>170</top>
+			<width>1000</width>
+			<height>120</height>
+			<font>nb_texto</font>
+			<textcolor>FFB0B0B0</textcolor>
+			<label>$INFO[Window.Property(espera)]</label>
+			<visible>!String.IsEmpty(Window.Property(espera))</visible>
+		</control>
 		<control type="panel" id="3100">
 			<left>650</left>
 			<top>140</top>

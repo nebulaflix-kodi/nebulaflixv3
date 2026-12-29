@@ -4,6 +4,8 @@
 Todo sale del catálogo de Nebula y de las notas guardadas, en solo lectura y sin internet. Los títulos del tipo elegido
 se leen una vez; lo que hace falta para «calidad», solo si se marca. La ventana: script-nebulaflix-filtros.xml.
 """
+import time
+
 import xbmcgui
 
 import adornos
@@ -29,10 +31,21 @@ JUNTOS = {"Acción y aventura": ("Acción", "Aventura"), "Ciencia ficción y fan
 CORTOS = {"Película de TV": "Para TV"}
 
 
+class Ocupado(Exception):
+    """Nebula está escribiendo en su catálogo y ahora no se puede leer."""
+
+
+def _catalogo(consulta):
+    r = completo._leer(completo.CATALOG, consulta, (), .1)
+    if r is None:
+        raise Ocupado
+    return r
+
+
 def _de_calidad(cual, serie):
     """Los títulos que tienen algún enlace así."""
     tabla = "rb_episode_links" if serie else "rb_movie_links"
-    leer = lambda donde: {t for t, in completo._leer(completo.CATALOG, f"SELECT DISTINCT title_id FROM {tabla} WHERE {donde}", ())}  # noqa: E731
+    leer = lambda donde: {t for t, in _catalogo(f"SELECT DISTINCT title_id FROM {tabla} WHERE {donde}")}  # noqa: E731
     if cual == "4K":
         return leer("lower(quality) IN ('4k', '2160p')")
     if cual == "Dolby Vision":
@@ -40,7 +53,7 @@ def _de_calidad(cual, serie):
     if cual == "Dolby Atmos":
         return leer("mediainfo LIKE '%atmos%' OR info LIKE '%atmos%' OR raw_quality LIKE '%atmos%' OR filename LIKE '%atmos%'")
     out = leer("mediainfo LIKE '%\"spa\"%' OR mediainfo LIKE '%\"es\"%'")
-    return out | {t for t, a, i, r in completo._leer(completo.CATALOG, f"SELECT DISTINCT title_id, audio, info, raw_quality FROM {tabla}", ())
+    return out | {t for t, a, i, r in _catalogo(f"SELECT DISTINCT title_id, audio, info, raw_quality FROM {tabla}")
                   if t not in out and audio.ESPANOL.search(f"{a or ''} {i or ''} {r or ''}")}
 
 
@@ -48,9 +61,9 @@ class Catalogo:
     """Los títulos de un tipo, y cuáles pasan unos filtros."""
 
     def __init__(self, tipo):
-        self.titulos = completo._leer(
-            completo.CATALOG, "SELECT id, media_type, title, year, genres, poster, rating, popularity, duration_sec, tmdb_id FROM rb_titles"
-            f" WHERE links > 0 AND poster != '' AND {TIPOS[tipo][1]} ORDER BY popularity DESC", ())
+        self.titulos = _catalogo(
+            "SELECT id, media_type, title, year, genres, poster, rating, popularity, duration_sec, tmdb_id FROM rb_titles"
+            f" WHERE links > 0 AND poster != '' AND {TIPOS[tipo][1]} ORDER BY popularity DESC")
         no = gustos.ocultos()
         self.titulos = [f for f in self.titulos if str(f[0]) not in no]
         self.solo_series = all(f[1] != "movie" for f in self.titulos)
@@ -117,14 +130,15 @@ class Filtros(ventana.Ventana):
         if seccion == "4K":
             self.m[CALIDAD].add("4K")
         self.catalogo, self.hecho, self.toca, self.ids = None, None, None, None
+        self.toco = False
+        self.luego = 0  # el catálogo estaba ocupado: cuándo volver a mirar
 
     def empezar(self):
         self.poner(TIPO, [t for t, _ in TIPOS], {TIPOS[self.tipo][0]})
         self.poner(EPOCA, [e[0] for e in EPOCAS], set())
         self.poner(NOTA, [n for n, _ in NOTAS], set())
         self.poner(CALIDAD, CALIDADES, self.m[CALIDAD])
-        self.cargar()
-        self.setFocusId(GENERO)
+        self.setFocusId(TIPO)  # lo demás, en la primera vuelta
 
     def cargar(self):
         self.catalogo = Catalogo(self.tipo)
@@ -133,6 +147,8 @@ class Filtros(ventana.Ventana):
         self.m[ADEMAS] &= {SIN_VER} if self.catalogo.solo_series else {SIN_VER, CORTA}
         self.poner(ADEMAS, [SIN_VER] if self.catalogo.solo_series else [SIN_VER, CORTA], self.m[ADEMAS])
         self.hecho = None
+        if not self.toco and self.getFocusId() == TIPO:  # recién abierta
+            self.setFocusId(GENERO)
 
     def poner(self, control, nombres, marcados):
         c = self.getControl(control)
@@ -147,11 +163,11 @@ class Filtros(ventana.Ventana):
     def vuelta(self):
         if self.toca:  # un filtro pulsado
             control, n = self.toca
-            self.toca = None
+            self.toca, self.toco, self.luego = None, True, 0
             if control == TIPO:
                 self.tipo = next(i for i, (t, _) in enumerate(TIPOS) if t == n)
                 self.marcar(TIPO, {n})
-                self.cargar()
+                self.catalogo = None
             else:
                 m = self.m[control]
                 if n in m:
@@ -163,9 +179,21 @@ class Filtros(ventana.Ventana):
                     m.add(n)
                 self.marcar(control, m)
                 self.hecho = None
-        if self.hecho is None:
+        if (self.catalogo is None or self.hecho is None) and time.time() >= self.luego:
+            try:
+                if self.catalogo is None:
+                    self.cargar()
+                filas = self.catalogo.filtrar(self.m)
+            except Ocupado:  # se dice y se mira otra vez en un segundo
+                self.luego = time.time() + 1
+                self.setProperty("cuantos", "Un momento…")
+                self.setProperty("espera", completo.ACTUALIZANDO)
+                self.setProperty("nada", "")
+                self.ids = []
+                self.getControl(RESULTADOS).reset()
+                return
             self.hecho = True
-            filas = self.catalogo.filtrar(self.m)
+            self.setProperty("espera", "")
             nombre = TIPOS[self.tipo][0].lower()
             n = f"{len(filas):,}".replace(",", ".")
             uno = {"películas": "película", "dibujos": "título", "anime": "título", "documentales": "documental"}.get(nombre, "serie")

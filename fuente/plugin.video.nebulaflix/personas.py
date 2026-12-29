@@ -59,7 +59,7 @@ def buscar(texto, cuantas=6):
 
 
 def titulos(persona):
-    """[(id de Nebula, dirige)] de una persona, de lo que hay ahora en el catálogo."""
+    """[(id de Nebula, dirige)] de una persona, de lo que hay ahora en el catálogo; None si está ocupado."""
     codigos = dict(completo._leer(RUTA, "SELECT titulo, orden FROM sale WHERE persona = ?", (int(persona),)))
     out = []
     for serie in (0, 1):
@@ -68,8 +68,11 @@ def titulos(persona):
         for n in range(0, len(ids), 400):
             trozo = ids[n:n + 400]
             tipo = "!= 'movie'" if serie else "= 'movie'"
-            out += [(t, tm.get(int(i)) == 0) for t, i in completo._leer(
-                completo.CATALOG, f"SELECT id, tmdb_id FROM rb_titles WHERE media_type {tipo} AND links > 0 AND CAST(tmdb_id AS INTEGER) IN ({','.join('?' * len(trozo))})", trozo)]
+            filas = completo._leer(
+                completo.CATALOG, f"SELECT id, tmdb_id FROM rb_titles WHERE media_type {tipo} AND links > 0 AND CAST(tmdb_id AS INTEGER) IN ({','.join('?' * len(trozo))})", trozo, .1)
+            if filas is None:
+                return None
+            out += [(t, tm.get(int(i)) == 0) for t, i in filas]
     return out
 
 

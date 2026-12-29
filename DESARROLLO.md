@@ -2,7 +2,7 @@
 
 Para quien siga con el proyecto, sea una persona o una IA, sin saber nada de él. Qué es, cómo funciona por dentro, por qué está hecho así, cómo se prueba, cómo se publica y qué queda. Lo que ve quien usa la skin está en [README.md](README.md); lo que trajo cada versión, en [CAMBIOS.md](CAMBIOS.md).
 
-Versión descrita: skin 6.1.2, Filas 5.1.2, repositorio 1.0.0.
+Versión descrita: skin 6.1.3, Filas 5.1.3, repositorio 1.0.0.
 
 **Índice:** [1. Reglas](#1-reglas-del-proyecto) · [2. Qué es](#2-qué-es-y-de-qué-piezas-consta) · [3. Carpetas](#3-carpetas) · [4. Empezar](#4-empezar-en-cinco-minutos) · [5. Las filas](#5-cómo-funcionan-las-filas) · [6. La skin](#6-la-skin) · [7. Filas, módulo a módulo](#7-nebulaflix--filas-módulo-a-módulo) · [8. Reproducir y seguir](#8-reproducir-y-seguir-donde-se-dejó) · [9. Nebula](#9-lo-que-se-usa-de-nebula) · [10. TMDB, MDBList e IMDb](#10-tmdb-helper-mdblist-e-imdb) · [11. Instalación y actualización](#11-instalación-y-actualización-automática) · [12. Publicar](#12-publicar-una-versión) · [13. Pruebas](#13-pruebas) · [14. Trampas](#14-trampas-ya-pagadas) · [15. Pendiente](#15-qué-queda) · [16. Historia](#16-historia)
 
@@ -63,7 +63,7 @@ fuente/
 
 ```bash
 python fuente/revisar.py                          # «Todo bien.»
-python fuente/publicar.py --privado ~/salida      # hace ~/salida/NebulaFlix-6.1.2.zip, para instalarlo a mano
+python fuente/publicar.py --privado ~/salida      # hace ~/salida/NebulaFlix-6.1.3.zip, para instalarlo a mano
 ```
 
 - **Cambiar un texto o una posición:** el XML está en `fuente/skin.nebulaflix/xml/`. Con Kodi abierto, la orden `ReloadSkin()` lo relee.
@@ -206,7 +206,7 @@ Si Nebula cambia algo de esto, aquí es donde se nota.
 
 **`user.sqlite`** (solo lectura): `progress` (`key` es `m:ID` o `e:ID:T:E`; `position, total, watched, play_count, updated_at, title_id, season, episode, media_type`) y `favorites`. Única excepción a «solo lectura»: `Reanudar._deshacer` devuelve a su sitio una línea que Nebula acaba de dar por vista por culpa de un corte.
 
-**Propiedades:** `nebula.pending` (`ts, key, title_id, media_type, season, episode, link_id, resume, url, name, next`) y `nebula.syncing`. **Candado:** `catalog.sqlite.sync.lock` mientras actualiza. Aun así contesta en 0,1 s: primero se pregunta, y solo se espera si falla.
+**Propiedades:** `nebula.pending` (`ts, key, title_id, media_type, season, episode, link_id, resume, url, name, next`) y `nebula.syncing`. **Candado:** `catalog.sqlite.sync.lock` mientras actualiza. Aun así Nebula suele contestar en 0,1 s: primero se pregunta, y solo se espera si falla. Lo que sí se para es **leer su catálogo directamente**: las actualizaciones pequeñas las escribe sobre el propio `catalog.sqlite`, en una sola operación que incluye las descargas, y mientras tanto sqlite no deja leerlo (unos 20 segundos, o más con una conexión lenta). `completo._leer(…, espera=.1)` devuelve `None` en ese caso, y la búsqueda y los filtros lo dicen y lo reintentan cada segundo. Lo demás (ficha, «Reproducir», calendario) espera hasta 20 segundos.
 
 **Textos:** «· Elige versión» en el título de su lista y «el último que usaste» en una línea. Si cambian, sale su ventana de siempre.
 
@@ -285,6 +285,7 @@ python3 reanudar.py 1 2 3 4      # sin números, los ocho casos
 | `casos_raros.py` | Ningún fallo nuestro al final |
 | `atras.py 60` | «fuera de sitio 0» |
 | `ficheros_rotos.py` | Todo «bien» |
+| `catalogo_ocupado.py` | «ocupado»: el aviso, y la persona si la hay; «libre»: sin aviso y con títulos |
 | `con_nebula_actualizando.py` | Alrededor de 1 segundo por serie |
 | `arranques.py 10` | «cierres: []» |
 | `autoactualizar.sh` | La versión nueva en las tres columnas en menos de 30 s |
@@ -340,6 +341,6 @@ Repetir lo importante en las dos versiones de Kodi. En el registro, los errores 
 - **5.2:** textos apoyados abajo, «Quedan N capítulos», «¿Seguís ahí?», salvapantallas OLED.
 - **5.3:** seguir donde se dejó, reconexión, botón «Siguiente episodio», una sola fila viva (de 18 procesos a 3).
 - **6.0:** filtros, personas, calendario, «No me interesa», etiquetas de audio, versiones, temporizador, logotipos, actualización automática.
-- **6.1:** reparación de ficheros dañados, TMDB Helper 5, ventana de versiones única, filtro en el menú y auditoría completa en Kodi 21 y 22.
+- **6.1:** búsqueda y filtros que no se paran, reparación de ficheros dañados, TMDB Helper 5, ventana de versiones única, filtro en el menú y auditoría completa en Kodi 21 y 22.
 
 El detalle, en [CAMBIOS.md](CAMBIOS.md).

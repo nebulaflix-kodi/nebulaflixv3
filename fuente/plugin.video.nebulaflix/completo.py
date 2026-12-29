@@ -473,18 +473,22 @@ def series_rows(nb, params):
     return rows
 
 
-def _leer(base, consulta, args):
-    """Una consulta a los datos de Nebula, en solo lectura."""
+ACTUALIZANDO = "Nebula está actualizando su catálogo. Los títulos saldrán solos en cuanto termine."
+
+
+def _leer(base, consulta, args, espera=20):
+    """Una consulta a los datos de Nebula, en solo lectura. Mientras Nebula escribe en su catálogo no se puede leer: se espera hasta
+    20 segundos o, si se dice cuánto, se devuelve None para que quien pregunta lo diga y lo vuelva a intentar."""
     import sqlite3
     try:
-        con = sqlite3.connect(f"file:{xbmcvfs.translatePath(base)}?mode=ro", uri=True, timeout=20)
+        con = sqlite3.connect(f"file:{xbmcvfs.translatePath(base)}?mode=ro", uri=True, timeout=espera)
         try:
             return con.execute(consulta, args).fetchall()
         finally:
             con.close()
     except (sqlite3.Error, ValueError) as exc:
         log(f"No se pudo leer {base.rsplit('/', 1)[-1]}: {exc}", xbmc.LOGDEBUG)
-        return []
+        return None if espera < 20 and "locked" in str(exc) else []
 
 
 def capitulo_que_toca(tid):
