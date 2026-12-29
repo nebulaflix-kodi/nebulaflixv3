@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Próximos capítulos. La lleva NebulaFlix · Filas: calendario.py -->
+<window type="dialog">
+	<defaultcontrol always="true">3100</defaultcontrol>
+	<zorder>1</zorder>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="140">WindowClose</animation>
+	<controls>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF0B0B0C">NebulaFlix/v5/blanco.png</texture></control>
+<control type="label"><left>130</left><top>50</top><width>1200</width><height>80</height><align>left</align><aligny>center</aligny><font>nb_titulo</font><textcolor>FFFFFFFF</textcolor><label>Próximos capítulos</label></control>
+<control type="label"><left>130</left><top>124</top><width>1500</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[Window.Property(aviso)]</label></control>
+<control type="textbox"><left>130</left><top>220</top><width>1100</width><height>120</height><align>left</align><aligny>center</aligny><font>nb_texto</font><textcolor>FFB0B0B0</textcolor><label>$INFO[Window.Property(nada)]</label><visible>!String.IsEmpty(Window.Property(nada))</visible></control>
+<control type="list" id="3100">
+	<left>130</left><top>190</top><width>1680</width><height>890</height><orientation>vertical</orientation>
+	<onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown><scrolltime tween="cubic" easing="out">220</scrolltime><preloaditems>1</preloaditems>
+	<itemlayout width="1680" height="138"><control type="label"><left>0</left><top>14</top><width>300</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_fila</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(grupo)]</label></control>
+<control type="label"><left>0</left><top>54</top><width>300</width><height>34</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(sub)]</label></control>
+<control type="image"><left>330</left><top>6</top><width>1330</width><height>118</height><texture border="12" colordiffuse="FF1C1C1F">NebulaFlix/v5/boton.png</texture></control>
+<control type="image"><left>344</left><top>16</top><width>174</width><height>98</height><aspectratio>scale</aspectratio><texture diffuse="NebulaFlix/v5/mascara_16x9.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Property(imagen)]</texture></control>
+<control type="label"><left>546</left><top>24</top><width>760</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>546</left><top>66</top><width>760</width><height>36</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFB8B8BC</textcolor><label>$INFO[ListItem.Property(linea)]</label></control>
+<control type="label"><left>1330</left><top>0</top><width>300</width><height>130</height><align>right</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFF8F8F</textcolor><label>$INFO[ListItem.Property(cuando)]</label><visible>String.IsEmpty(ListItem.Property(ya))</visible></control>
+<control type="label"><left>1330</left><top>0</top><width>300</width><height>130</height><align>right</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FF6FD48A</textcolor><label>$INFO[ListItem.Property(cuando)]</label><visible>!String.IsEmpty(ListItem.Property(ya))</visible></control>
+</itemlayout>
+	<focusedlayout width="1680" height="138"><control type="label"><left>0</left><top>14</top><width>300</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_fila</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(grupo)]</label></control>
+<control type="label"><left>0</left><top>54</top><width>300</width><height>34</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(sub)]</label></control>
+<control type="image"><left>330</left><top>6</top><width>1330</width><height>118</height><texture border="12" colordiffuse="FF1C1C1F">NebulaFlix/v5/boton.png</texture></control>
+<control type="image"><left>324</left><top>0</top><width>1342</width><height>130</height><texture border="22">NebulaFlix/v5/foco_16x9.png</texture><visible>Control.HasFocus(3100)</visible></control>
+<control type="image"><left>344</left><top>16</top><width>174</width><height>98</height><aspectratio>scale</aspectratio><texture diffuse="NebulaFlix/v5/mascara_16x9.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Property(imagen)]</texture></control>
+<control type="label"><left>546</left><top>24</top><width>760</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>546</left><top>66</top><width>760</width><height>36</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFB8B8BC</textcolor><label>$INFO[ListItem.Property(linea)]</label></control>
+<control type="label"><left>1330</left><top>0</top><width>300</width><height>130</height><align>right</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFF8F8F</textcolor><label>$INFO[ListItem.Property(cuando)]</label><visible>String.IsEmpty(ListItem.Property(ya))</visible></control>
+<control type="label"><left>1330</left><top>0</top><width>300</width><height>130</height><align>right</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FF6FD48A</textcolor><label>$INFO[ListItem.Property(cuando)]</label><visible>!String.IsEmpty(ListItem.Property(ya))</visible></control>
+</focusedlayout>
+</control>
+</controls>
+</window>

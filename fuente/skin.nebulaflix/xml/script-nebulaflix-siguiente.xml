@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aviso de siguiente episodio. El estilo se elige en los ajustes de la skin (UpNext). -->
+<window>
+	<defaultcontrol always="true">3001</defaultcontrol>
+	<controls>
+		<include condition="!String.IsEqual(Skin.String(UpNext),Notificación)">ModoFlix</include>
+		<include condition="String.IsEqual(Skin.String(UpNext),Notificación)">ModoNotificacion</include>
+	</controls>
+</window>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Elegir versión, agrupada. La lleva NebulaFlix · Filas: versiones.py -->
+<window type="dialog">
+	<defaultcontrol always="true">3100</defaultcontrol>
+	<zorder>1</zorder>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="140">WindowClose</animation>
+	<controls>
+<control type="group" id="3000">
+<left>330</left><top>200</top>
+<animation effect="fade" start="0" end="100" time="160">Visible</animation>
+<visible>!String.IsEmpty(Window.Property(lista))</visible>
+<control type="image" id="3001"><left>0</left><top>0</top><width>1260</width><height>400</height><texture border="12" colordiffuse="FF17171A">NebulaFlix/v5/boton.png</texture></control>
+<control type="label"><left>40</left><top>26</top><width>1180</width><height>56</height><align>left</align><aligny>center</aligny><font>nb_buscar</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(titulo)]$INFO[Window.Property(cap),   ]</label></control>
+<control type="label"><left>40</left><top>84</top><width>1180</width><height>36</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>Elige versión</label></control>
+<control type="list" id="3100">
+	<left>30</left><top>138</top><width>1200</width><height>636</height><orientation>vertical</orientation>
+	<onleft>noop</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown><scrolltime tween="cubic" easing="out">200</scrolltime>
+	<itemlayout width="1200" height="106"><control type="image"><left>6</left><top>4</top><width>1188</width><height>96</height><texture border="12" colordiffuse="FF26262A">NebulaFlix/v5/boton.png</texture></control>
+<control type="label"><left>34</left><top>4</top><width>190</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>String.IsEmpty(ListItem.Property(hdr))</visible></control>
+<control type="label"><left>34</left><top>14</top><width>190</width><height>42</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!String.IsEmpty(ListItem.Property(hdr))</visible></control>
+<control type="label"><left>34</left><top>54</top><width>200</width><height>32</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFD2D2D2</textcolor><label>$INFO[ListItem.Property(hdr)]</label></control>
+<control type="label"><left>240</left><top>16</top><width>160</width><height>28</height><align>left</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>ESPAÑOL</label><visible>!String.IsEmpty(ListItem.Property(es))</visible></control>
+<control type="label"><left>240</left><top>46</top><width>170</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(es)]</label><visible>!String.IsEmpty(ListItem.Property(es))</visible></control>
+<control type="label"><left>410</left><top>16</top><width>160</width><height>28</height><align>left</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>INGLÉS</label><visible>!String.IsEmpty(ListItem.Property(en))</visible></control>
+<control type="label"><left>410</left><top>46</top><width>170</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(en)]</label><visible>!String.IsEmpty(ListItem.Property(en))</visible></control>
+<control type="label"><left>580</left><top>16</top><width>160</width><height>28</height><align>left</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>TAMAÑO</label><visible>!String.IsEmpty(ListItem.Property(tamano))</visible></control>
+<control type="label"><left>580</left><top>46</top><width>170</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(tamano)]</label><visible>!String.IsEmpty(ListItem.Property(tamano))</visible></control>
+<control type="label"><left>770</left><top>4</top><width>400</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FF6FD48A</textcolor><label>La última que viste</label><visible>!String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>4</top><width>400</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFF8F8F</textcolor><label>$INFO[ListItem.Property(nota)]</label><visible>String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>14</top><width>400</width><height>42</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FF6FD48A</textcolor><label>La última que viste</label><visible>!String.IsEmpty(ListItem.Property(ultima)) + !String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>14</top><width>400</width><height>42</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFF8F8F</textcolor><label>$INFO[ListItem.Property(nota)]</label><visible>String.IsEmpty(ListItem.Property(ultima)) + !String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>54</top><width>400</width><height>32</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(iguales)]</label><visible>![String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(nota))]</visible></control>
+<control type="label"><left>770</left><top>4</top><width>400</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(iguales)]</label><visible>String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(nota))</visible></control>
+</itemlayout>
+	<focusedlayout width="1200" height="106"><control type="image"><left>6</left><top>4</top><width>1188</width><height>96</height><texture border="12" colordiffuse="FF26262A">NebulaFlix/v5/boton.png</texture></control>
+<control type="image"><left>0</left><top>-2</top><width>1200</width><height>108</height><texture border="22">NebulaFlix/v5/foco_16x9.png</texture></control>
+<control type="label"><left>34</left><top>4</top><width>190</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>String.IsEmpty(ListItem.Property(hdr))</visible></control>
+<control type="label"><left>34</left><top>14</top><width>190</width><height>42</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!String.IsEmpty(ListItem.Property(hdr))</visible></control>
+<control type="label"><left>34</left><top>54</top><width>200</width><height>32</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFD2D2D2</textcolor><label>$INFO[ListItem.Property(hdr)]</label></control>
+<control type="label"><left>240</left><top>16</top><width>160</width><height>28</height><align>left</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>ESPAÑOL</label><visible>!String.IsEmpty(ListItem.Property(es))</visible></control>
+<control type="label"><left>240</left><top>46</top><width>170</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(es)]</label><visible>!String.IsEmpty(ListItem.Property(es))</visible></control>
+<control type="label"><left>410</left><top>16</top><width>160</width><height>28</height><align>left</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>INGLÉS</label><visible>!String.IsEmpty(ListItem.Property(en))</visible></control>
+<control type="label"><left>410</left><top>46</top><width>170</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(en)]</label><visible>!String.IsEmpty(ListItem.Property(en))</visible></control>
+<control type="label"><left>580</left><top>16</top><width>160</width><height>28</height><align>left</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>TAMAÑO</label><visible>!String.IsEmpty(ListItem.Property(tamano))</visible></control>
+<control type="label"><left>580</left><top>46</top><width>170</width><height>40</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(tamano)]</label><visible>!String.IsEmpty(ListItem.Property(tamano))</visible></control>
+<control type="label"><left>770</left><top>4</top><width>400</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FF6FD48A</textcolor><label>La última que viste</label><visible>!String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>4</top><width>400</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFF8F8F</textcolor><label>$INFO[ListItem.Property(nota)]</label><visible>String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>14</top><width>400</width><height>42</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FF6FD48A</textcolor><label>La última que viste</label><visible>!String.IsEmpty(ListItem.Property(ultima)) + !String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>14</top><width>400</width><height>42</height><align>left</align><aligny>center</aligny><font>nb_dato_fuerte</font><textcolor>FFFF8F8F</textcolor><label>$INFO[ListItem.Property(nota)]</label><visible>String.IsEmpty(ListItem.Property(ultima)) + !String.IsEmpty(ListItem.Property(iguales))</visible></control>
+<control type="label"><left>770</left><top>54</top><width>400</width><height>32</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(iguales)]</label><visible>![String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(nota))]</visible></control>
+<control type="label"><left>770</left><top>4</top><width>400</width><height>96</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(iguales)]</label><visible>String.IsEmpty(ListItem.Property(ultima)) + String.IsEmpty(ListItem.Property(nota))</visible></control>
+</focusedlayout>
+</control>
+</control>
+</controls>
+</window>

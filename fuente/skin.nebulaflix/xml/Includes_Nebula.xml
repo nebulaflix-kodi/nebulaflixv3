@@ -1,0 +1,899 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- Rutas y nombres de los widgets de Nebula (complemento NebulaFlix · Filas) -->
+    <variable name="nbNamePeliculasNovedades">
+        <value>Películas · Novedades</value>
+    </variable>
+    <variable name="nbPathPeliculasNovedades">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;category=Pel%C3%ADcula&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasPopulares">
+        <value>Películas · Lo más visto</value>
+    </variable>
+    <variable name="nbPathPeliculasPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasValoradas">
+        <value>Películas · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathPeliculasValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=rating&amp;category=Pel%C3%ADcula&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasNoFinalizadas">
+        <value>Películas · Seguir viendo</value>
+    </variable>
+    <variable name="nbPathPeliculasNoFinalizadas">
+        <value>plugin://plugin.video.nebulaflix/?nb=continue&amp;only=movie&amp;limit=$VAR[VARnumItemsWidgets]&amp;reload=$INFO[Window(home).Property(NebulaFlix.Reload)]</value>
+    </variable>
+    <variable name="nbNamePeliculas4K">
+        <value>Películas · En 4K</value>
+    </variable>
+    <variable name="nbPathPeliculas4K">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasRandom">
+        <value>Sorpréndeme · Películas</value>
+    </variable>
+    <variable name="nbPathPeliculasRandom">
+        <value>plugin://plugin.video.nebulaflix/?nb=random&amp;media=movie&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesNuevas">
+        <value>Series · Novedades</value>
+    </variable>
+    <variable name="nbPathSeriesNuevas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=recent&amp;category=General&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesPopulares">
+        <value>Series · Lo más visto</value>
+    </variable>
+    <variable name="nbPathSeriesPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesValoradas">
+        <value>Series · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathSeriesValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=rating&amp;category=General&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesSeguimiento">
+        <value>Series · Seguir viendo</value>
+    </variable>
+    <variable name="nbPathSeriesSeguimiento">
+        <value>plugin://plugin.video.nebulaflix/?nb=continue&amp;only=episode&amp;limit=$VAR[VARnumItemsWidgets]&amp;reload=$INFO[Window(home).Property(NebulaFlix.Reload)]</value>
+    </variable>
+    <variable name="nbNameSeriesRandom">
+        <value>Sorpréndeme · Series</value>
+    </variable>
+    <variable name="nbPathSeriesRandom">
+        <value>plugin://plugin.video.nebulaflix/?nb=random&amp;media=series&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosNovedades">
+        <value>Películas de dibujos · Novedades</value>
+    </variable>
+    <variable name="nbPathDibujosNovedades">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosPopulares">
+        <value>Películas de dibujos · Lo más visto</value>
+    </variable>
+    <variable name="nbPathDibujosPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDibujosNuevas">
+        <value>Series de dibujos · Novedades</value>
+    </variable>
+    <variable name="nbPathSerieDibujosNuevas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=recent&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDibujosPopulares">
+        <value>Series de dibujos · Lo más visto</value>
+    </variable>
+    <variable name="nbPathSerieDibujosPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeNovedades">
+        <value>Películas anime · Novedades</value>
+    </variable>
+    <variable name="nbPathAnimeNovedades">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimePopulares">
+        <value>Películas anime · Lo más visto</value>
+    </variable>
+    <variable name="nbPathAnimePopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieAnimeNuevas">
+        <value>Series anime · Novedades</value>
+    </variable>
+    <variable name="nbPathSerieAnimeNuevas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=recent&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieAnimePopulares">
+        <value>Series anime · Lo más visto</value>
+    </variable>
+    <variable name="nbPathSerieAnimePopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesNovedades">
+        <value>Documentales · Novedades</value>
+    </variable>
+    <variable name="nbPathDocumentalesNovedades">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesPopulares">
+        <value>Documentales · Lo más visto</value>
+    </variable>
+    <variable name="nbPathDocumentalesPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDocumentalNuevas">
+        <value>Series documentales · Novedades</value>
+    </variable>
+    <variable name="nbPathSerieDocumentalNuevas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=recent&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameMusicaNovedades">
+        <value>Música · Novedades</value>
+    </variable>
+    <variable name="nbPathMusicaNovedades">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;category=M%C3%BAsica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameMusicaPopulares">
+        <value>Música · Lo más visto</value>
+    </variable>
+    <variable name="nbPathMusicaPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=M%C3%BAsica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameMiListaPeliculas">
+        <value>Mi lista · Películas</value>
+    </variable>
+    <variable name="nbPathMiListaPeliculas">
+        <value>plugin://plugin.video.nebulaflix/?nb=mylist&amp;only=movie&amp;limit=$VAR[VARnumItemsWidgets]&amp;reload=$INFO[Window(home).Property(NebulaFlix.Reload)]</value>
+    </variable>
+    <variable name="nbNameMiListaSeries">
+        <value>Mi lista · Series</value>
+    </variable>
+    <variable name="nbPathMiListaSeries">
+        <value>plugin://plugin.video.nebulaflix/?nb=mylist&amp;only=tvshow&amp;limit=$VAR[VARnumItemsWidgets]&amp;reload=$INFO[Window(home).Property(NebulaFlix.Reload)]</value>
+    </variable>
+    <variable name="nbNameTop10Peliculas">
+        <value>[B]Top 10[/B] · Películas más vistas hoy</value>
+    </variable>
+    <variable name="nbPathTop10Peliculas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;limit=10&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameTop10Series">
+        <value>[B]Top 10[/B] · Series más vistas hoy</value>
+    </variable>
+    <variable name="nbPathTop10Series">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;limit=10&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameRandom">
+        <value>Descubre</value>
+    </variable>
+    <variable name="nbPathRandom">
+        <value>plugin://plugin.video.nebulaflix/?nb=spotlight&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasAccion">
+        <value>Películas · Acción</value>
+    </variable>
+    <variable name="nbPathPeliculasAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Acci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasComedia">
+        <value>Películas · Comedia</value>
+    </variable>
+    <variable name="nbPathPeliculasComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasTerror">
+        <value>Películas · Terror</value>
+    </variable>
+    <variable name="nbPathPeliculasTerror">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Terror&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasCienciaFiccion">
+        <value>Películas · Ciencia ficción</value>
+    </variable>
+    <variable name="nbPathPeliculasCienciaFiccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Ciencia%20ficci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasSuspense">
+        <value>Películas · Suspense</value>
+    </variable>
+    <variable name="nbPathPeliculasSuspense">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Suspense&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasDrama">
+        <value>Películas · Drama</value>
+    </variable>
+    <variable name="nbPathPeliculasDrama">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Drama&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasRomance">
+        <value>Películas · Romance</value>
+    </variable>
+    <variable name="nbPathPeliculasRomance">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Romance&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasAventura">
+        <value>Películas · Aventura</value>
+    </variable>
+    <variable name="nbPathPeliculasAventura">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Aventura&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasFamilia">
+        <value>Películas · Para toda la familia</value>
+    </variable>
+    <variable name="nbPathPeliculasFamilia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;genre=Familia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasBelicas">
+        <value>Películas · Bélicas e historia</value>
+    </variable>
+    <variable name="nbPathPeliculasBelicas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=B%C3%A9lica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasWestern">
+        <value>Películas · Western</value>
+    </variable>
+    <variable name="nbPathPeliculasWestern">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Western&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesSciFi">
+        <value>Series · Ciencia ficción y fantasía</value>
+    </variable>
+    <variable name="nbPathSeriesSciFi">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Sci-Fi%20%26%20Fantasy&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesAccion">
+        <value>Series · Acción y aventura</value>
+    </variable>
+    <variable name="nbPathSeriesAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Action%20%26%20Adventure&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesCrimen">
+        <value>Series · Crimen</value>
+    </variable>
+    <variable name="nbPathSeriesCrimen">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Crimen&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesDrama">
+        <value>Series · Drama</value>
+    </variable>
+    <variable name="nbPathSeriesDrama">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Drama&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesComedia">
+        <value>Series · Comedia</value>
+    </variable>
+    <variable name="nbPathSeriesComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesMisterio">
+        <value>Series · Misterio</value>
+    </variable>
+    <variable name="nbPathSeriesMisterio">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Misterio&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasGeneros">
+        <value>Películas · Géneros</value>
+    </variable>
+    <variable name="nbPathPeliculasGeneros">
+        <value>plugin://plugin.video.nebulaflix/?nb=facet&amp;media=movie&amp;field=genre&amp;folders=1&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasDecadas">
+        <value>Películas · Por décadas</value>
+    </variable>
+    <variable name="nbPathPeliculasDecadas">
+        <value>plugin://plugin.video.nebulaflix/?nb=facet&amp;media=movie&amp;field=decade&amp;folders=1&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSagas">
+        <value>Sagas y colecciones</value>
+    </variable>
+    <variable name="nbPathSagas">
+        <value>plugin://plugin.video.nebulaflix/?nb=facet&amp;media=movie&amp;field=collection&amp;folders=1&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesGeneros">
+        <value>Series · Géneros</value>
+    </variable>
+    <variable name="nbPathSeriesGeneros">
+        <value>plugin://plugin.video.nebulaflix/?nb=facet&amp;media=series&amp;field=genre&amp;folders=1&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDocumentalPopulares">
+        <value>Series documentales · Lo más visto</value>
+    </variable>
+    <variable name="nbPathSerieDocumentalPopulares">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosValoradas">
+        <value>Películas de dibujos · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathDibujosValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=rating&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeValoradas">
+        <value>Series anime · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathAnimeValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=rating&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameMusicaValoradas">
+        <value>Música · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathMusicaValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=rating&amp;category=M%C3%BAsica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeguirViendo">
+        <value>Seguir viendo</value>
+    </variable>
+    <variable name="nbPathSeguirViendo">
+        <value>plugin://plugin.video.nebulaflix/?nb=continue&amp;limit=$VAR[VARnumItemsWidgets]&amp;reload=$INFO[Window(home).Property(NebulaFlix.Reload)]</value>
+    </variable>
+    <variable name="nbNamePeliculas4KNovedades">
+        <value>4K · Recién llegadas</value>
+    </variable>
+    <variable name="nbPathPeliculas4KNovedades">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;quality=4k&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameMiListaTodo">
+        <value>Mi lista</value>
+    </variable>
+    <variable name="nbPathMiListaTodo">
+        <value>plugin://plugin.video.nebulaflix/?nb=mylist&amp;limit=$VAR[VARnumItemsWidgets]&amp;reload=$INFO[Window(home).Property(NebulaFlix.Reload)]</value>
+    </variable>
+    <variable name="nbNamePeliculasCrimen">
+        <value>Películas · Crimen</value>
+    </variable>
+    <variable name="nbPathPeliculasCrimen">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Crimen&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasFantasia">
+        <value>Películas · Fantasía</value>
+    </variable>
+    <variable name="nbPathPeliculasFantasia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Fantas%C3%ADa&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasMisterio">
+        <value>Películas · Misterio</value>
+    </variable>
+    <variable name="nbPathPeliculasMisterio">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Misterio&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculasHistoria">
+        <value>Películas · Historia</value>
+    </variable>
+    <variable name="nbPathPeliculasHistoria">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Historia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesFamilia">
+        <value>Series · Para toda la familia</value>
+    </variable>
+    <variable name="nbPathSeriesFamilia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Familia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesBelicas">
+        <value>Series · Bélicas y política</value>
+    </variable>
+    <variable name="nbPathSeriesBelicas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=War%20%26%20Politics&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesWestern">
+        <value>Series · Western</value>
+    </variable>
+    <variable name="nbPathSeriesWestern">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Western&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesTelenovelas">
+        <value>Series · Telenovelas</value>
+    </variable>
+    <variable name="nbPathSeriesTelenovelas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=General&amp;genre=Soap&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesRealities">
+        <value>Realities</value>
+    </variable>
+    <variable name="nbPathSeriesRealities">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Reality&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDibujosValoradas">
+        <value>Series de dibujos · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathSerieDibujosValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=rating&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosFamilia">
+        <value>Dibujos · Para toda la familia</value>
+    </variable>
+    <variable name="nbPathDibujosFamilia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=Familia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosComedia">
+        <value>Dibujos · Comedia</value>
+    </variable>
+    <variable name="nbPathDibujosComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosAventura">
+        <value>Dibujos · Aventura</value>
+    </variable>
+    <variable name="nbPathDibujosAventura">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=Aventura&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosFantasia">
+        <value>Dibujos · Fantasía</value>
+    </variable>
+    <variable name="nbPathDibujosFantasia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=Fantas%C3%ADa&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosAccion">
+        <value>Dibujos · Acción</value>
+    </variable>
+    <variable name="nbPathDibujosAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=Acci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosCienciaFiccion">
+        <value>Dibujos · Ciencia ficción</value>
+    </variable>
+    <variable name="nbPathDibujosCienciaFiccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=Ciencia%20ficci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDibujosMusicales">
+        <value>Dibujos · Musicales</value>
+    </variable>
+    <variable name="nbPathDibujosMusicales">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;genre=M%C3%BAsica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDibujosInfantiles">
+        <value>Series infantiles</value>
+    </variable>
+    <variable name="nbPathSerieDibujosInfantiles">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Dibujo&amp;genre=Kids&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDibujosComedia">
+        <value>Series de dibujos · Comedia</value>
+    </variable>
+    <variable name="nbPathSerieDibujosComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Dibujo&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimePeliculasValoradas">
+        <value>Películas anime · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathAnimePeliculasValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=rating&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeAccion">
+        <value>Anime · Acción</value>
+    </variable>
+    <variable name="nbPathAnimeAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Acci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeFantasia">
+        <value>Anime · Fantasía</value>
+    </variable>
+    <variable name="nbPathAnimeFantasia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Fantas%C3%ADa&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeCienciaFiccion">
+        <value>Anime · Ciencia ficción</value>
+    </variable>
+    <variable name="nbPathAnimeCienciaFiccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Ciencia%20ficci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeAventura">
+        <value>Anime · Aventura</value>
+    </variable>
+    <variable name="nbPathAnimeAventura">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Aventura&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeDrama">
+        <value>Anime · Drama</value>
+    </variable>
+    <variable name="nbPathAnimeDrama">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Drama&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeComedia">
+        <value>Anime · Comedia</value>
+    </variable>
+    <variable name="nbPathAnimeComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeRomance">
+        <value>Anime · Romance</value>
+    </variable>
+    <variable name="nbPathAnimeRomance">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Romance&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAnimeTerror">
+        <value>Anime · Terror</value>
+    </variable>
+    <variable name="nbPathAnimeTerror">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;genre=Terror&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieAnimeSciFi">
+        <value>Series anime · Ciencia ficción y fantasía</value>
+    </variable>
+    <variable name="nbPathSerieAnimeSciFi">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;genre=Sci-Fi%20%26%20Fantasy&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieAnimeAccion">
+        <value>Series anime · Acción y aventura</value>
+    </variable>
+    <variable name="nbPathSerieAnimeAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;genre=Action%20%26%20Adventure&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesValorados">
+        <value>Documentales · Mejor valorados</value>
+    </variable>
+    <variable name="nbPathDocumentalesValorados">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=rating&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDocumentalValoradas">
+        <value>Series documentales · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathSerieDocumentalValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=rating&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesMusica">
+        <value>Documentales · Música</value>
+    </variable>
+    <variable name="nbPathDocumentalesMusica">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;genre=M%C3%BAsica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesHistoria">
+        <value>Documentales · Historia</value>
+    </variable>
+    <variable name="nbPathDocumentalesHistoria">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;genre=Historia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesCrimen">
+        <value>Documentales · Crimen</value>
+    </variable>
+    <variable name="nbPathDocumentalesCrimen">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;genre=Crimen&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSerieDocumentalCrimen">
+        <value>Series documentales · Crimen real</value>
+    </variable>
+    <variable name="nbPathSerieDocumentalCrimen">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Documental&amp;genre=Crimen&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameDocumentalesBelicos">
+        <value>Documentales · Bélicos</value>
+    </variable>
+    <variable name="nbPathDocumentalesBelicos">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;genre=B%C3%A9lica&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNamePeliculas4KValoradas">
+        <value>4K · Mejor valoradas</value>
+    </variable>
+    <variable name="nbPathPeliculas4KValoradas">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=rating&amp;quality=4k&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Accion">
+        <value>4K · Acción</value>
+    </variable>
+    <variable name="nbPathK4Accion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Acci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4CienciaFiccion">
+        <value>4K · Ciencia ficción</value>
+    </variable>
+    <variable name="nbPathK4CienciaFiccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Ciencia%20ficci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Aventura">
+        <value>4K · Aventura</value>
+    </variable>
+    <variable name="nbPathK4Aventura">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Aventura&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Terror">
+        <value>4K · Terror</value>
+    </variable>
+    <variable name="nbPathK4Terror">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Terror&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Comedia">
+        <value>4K · Comedia</value>
+    </variable>
+    <variable name="nbPathK4Comedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Drama">
+        <value>4K · Drama</value>
+    </variable>
+    <variable name="nbPathK4Drama">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Drama&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Fantasia">
+        <value>4K · Fantasía</value>
+    </variable>
+    <variable name="nbPathK4Fantasia">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Fantas%C3%ADa&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Suspense">
+        <value>4K · Suspense</value>
+    </variable>
+    <variable name="nbPathK4Suspense">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Suspense&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Crimen">
+        <value>4K · Crimen</value>
+    </variable>
+    <variable name="nbPathK4Crimen">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;genre=Crimen&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Dibujos">
+        <value>4K · Dibujos</value>
+    </variable>
+    <variable name="nbPathK4Dibujos">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameK4Anime">
+        <value>4K · Anime</value>
+    </variable>
+    <variable name="nbPathK4Anime">
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarDibujos">
+        <value>Sorpréndeme · Dibujos</value>
+    </variable>
+    <variable name="nbPathAzarDibujos">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarSerieDibujos">
+        <value>Sorpréndeme · Series de dibujos</value>
+    </variable>
+    <variable name="nbPathAzarSerieDibujos">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=series&amp;sort=popular&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarAnime">
+        <value>Sorpréndeme · Anime</value>
+    </variable>
+    <variable name="nbPathAzarAnime">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=series&amp;sort=popular&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarAnimePeliculas">
+        <value>Sorpréndeme · Películas anime</value>
+    </variable>
+    <variable name="nbPathAzarAnimePeliculas">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarDocumentales">
+        <value>Sorpréndeme · Documentales</value>
+    </variable>
+    <variable name="nbPathAzarDocumentales">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarAccion">
+        <value>Sorpréndeme · Acción</value>
+    </variable>
+    <variable name="nbPathAzarAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Acci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarComedia">
+        <value>Sorpréndeme · Comedia</value>
+    </variable>
+    <variable name="nbPathAzarComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarTerror">
+        <value>Sorpréndeme · Terror</value>
+    </variable>
+    <variable name="nbPathAzarTerror">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;category=Pel%C3%ADcula&amp;genre=Terror&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzarJoyas">
+        <value>Sorpréndeme · Joyas bien valoradas</value>
+    </variable>
+    <variable name="nbPathAzarJoyas">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=rating&amp;category=Pel%C3%ADcula&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameAzar4K">
+        <value>Sorpréndeme · En 4K</value>
+    </variable>
+    <variable name="nbPathAzar4K">
+        <value>plugin://plugin.video.nebulaflix/?nb=shuffle&amp;media=movie&amp;sort=popular&amp;quality=4k&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenos">
+        <value>Estrenos de cine</value>
+    </variable>
+    <variable name="nbPathEstrenos">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameSeriesEstrenos">
+        <value>Series · Estrenos</value>
+    </variable>
+    <variable name="nbPathSeriesEstrenos">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=series&amp;category=General&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosSerieDibujos">
+        <value>Estrenos · Series de dibujos</value>
+    </variable>
+    <variable name="nbPathEstrenosSerieDibujos">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=series&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosDibujos">
+        <value>Estrenos · Películas de dibujos</value>
+    </variable>
+    <variable name="nbPathEstrenosDibujos">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Dibujo&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosAnime">
+        <value>Estrenos · Anime</value>
+    </variable>
+    <variable name="nbPathEstrenosAnime">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=series&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosAnimePeliculas">
+        <value>Estrenos · Películas anime</value>
+    </variable>
+    <variable name="nbPathEstrenosAnimePeliculas">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Anime&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosDocumentales">
+        <value>Estrenos · Documentales</value>
+    </variable>
+    <variable name="nbPathEstrenosDocumentales">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosSerieDocumentales">
+        <value>Estrenos · Series documentales</value>
+    </variable>
+    <variable name="nbPathEstrenosSerieDocumentales">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=series&amp;category=Documental&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenos4K">
+        <value>Estrenos · En 4K</value>
+    </variable>
+    <variable name="nbPathEstrenos4K">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;quality=4k&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosAccion">
+        <value>Estrenos · Acción</value>
+    </variable>
+    <variable name="nbPathEstrenosAccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Acci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosComedia">
+        <value>Estrenos · Comedia</value>
+    </variable>
+    <variable name="nbPathEstrenosComedia">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Comedia&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosDrama">
+        <value>Estrenos · Drama</value>
+    </variable>
+    <variable name="nbPathEstrenosDrama">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Drama&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosTerror">
+        <value>Estrenos · Terror</value>
+    </variable>
+    <variable name="nbPathEstrenosTerror">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Terror&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosSuspense">
+        <value>Estrenos · Suspense</value>
+    </variable>
+    <variable name="nbPathEstrenosSuspense">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Suspense&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosCienciaFiccion">
+        <value>Estrenos · Ciencia ficción</value>
+    </variable>
+    <variable name="nbPathEstrenosCienciaFiccion">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Ciencia%20ficci%C3%B3n&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbNameEstrenosRomance">
+        <value>Estrenos · Romance</value>
+    </variable>
+    <variable name="nbPathEstrenosRomance">
+        <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Romance&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
+    </variable>
+    <variable name="nbPeliculas">
+        <value>plugin://plugin.video.nebula/?action=movies</value>
+    </variable>
+    <variable name="nbSeries">
+        <value>plugin://plugin.video.nebula/?action=series</value>
+    </variable>
+    <variable name="nbDibujos">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo</value>
+    </variable>
+    <variable name="nbAnime">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=series&amp;sort=popular&amp;category=Anime</value>
+    </variable>
+    <variable name="nbDocumentales">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Documental</value>
+    </variable>
+    <variable name="nbMusica">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=M%C3%BAsica</value>
+    </variable>
+    <variable name="nbMiLista">
+        <value>plugin://plugin.video.nebula/?action=mylist</value>
+    </variable>
+    <variable name="nbTop10">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular</value>
+    </variable>
+    <variable name="nbInicio">
+        <value>plugin://plugin.video.nebula/?action=</value>
+    </variable>
+    <variable name="nbEspeciales">
+        <value>plugin://plugin.video.nebula/?action=facet&amp;media=movie&amp;field=collection</value>
+    </variable>
+    <variable name="nbBuscar">
+        <value>plugin://plugin.video.nebula/?action=search_menu</value>
+    </variable>
+    <variable name="nbCuatrok">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=recent&amp;quality=4k</value>
+    </variable>
+    <variable name="nbEstrenos">
+        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula</value>
+    </variable>
+    <variable name="nbSorprendeme">
+        <value>plugin://plugin.video.nebula/?action=random&amp;media=movie</value>
+    </variable>
+    <variable name="nbDescubre">
+        <value>plugin://plugin.video.nebula/?action=random&amp;media=series</value>
+    </variable>
+    <!-- Idioma del audio (lo rellena Nebula con la información del mejor enlace) -->
+	<!-- Complementos: cada lista se carga solo al ponerse encima de su categoría -->
+	<variable name="NebulaFlixAddonPanel_video">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),video)">addons://sources/video/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_music">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),music)">addons://sources/audio/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_game">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),game)">addons://sources/game/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_addons">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),addons)">addons://sources/executable/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_android">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),android)">androidapp://sources/apps/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_pictures">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),pictures)">addons://sources/image/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_download">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),download)">addons://repos/</value>
+	</variable>
+	<variable name="NebulaFlixAddonPanel_manage">
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(id),manage)">addons://user</value>
+	</variable>
+	<!-- Título en texto cuando no hay logo: de la lista o de lo que se está reproduciendo -->
+	<variable name="NebulaFlixTituloListItem">
+		<value condition="!String.IsEmpty(ListItem.Property(nbc))">$INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Title]</value>
+	</variable>
+	<variable name="NebulaFlixTituloPlayer">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season, · ]$INFO[VideoPlayer.Episode,x]$INFO[VideoPlayer.Title, · ]$INFO[Window(home).Property(nbQuedan), · ]</value>
+		<value>$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Year, (,)]</value>
+	</variable>
+	<variable name="NebulaFlixTituloVideoPlayer">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season, · ]$INFO[VideoPlayer.Episode,x]$INFO[VideoPlayer.Title, · ]$INFO[Window(home).Property(nbQuedan), · ]</value>
+		<value>$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Year, (,)]</value>
+	</variable>
+	<!-- Carátula de las filas: la de su tamaño si la hay -->
+	<variable name="nbCaratula">
+		<value condition="!String.IsEmpty(ListItem.Art(fila))">$INFO[ListItem.Art(fila)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(nbc))">$INFO[ListItem.Property(nbc)]</value>
+		<value>$INFO[ListItem.Art(poster)]</value>
+	</variable>
+	<variable name="nbIconoSinPoster">
+		<value condition="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Property(nbc))">$INFO[ListItem.Icon]</value>
+	</variable>
+	<!-- Cuántos elementos caben en una fila: los títulos y el «Más…» del final. Si no caben, Kodi quita el «Más…» y pone
+	     el suyo, que vuelve a abrir los mismos títulos -->
+	<variable name="nbTope">
+		<value condition="!String.IsEmpty(Skin.String(NumWidgetsItems))">$INFO[Skin.String(NumWidgetsItems)]</value>
+		<value>36</value>
+	</variable>
+	<variable name="nbFondo">
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value>$INFO[ListItem.Property(nbf)]</value>
+	</variable>
+</includes>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+clave.txt
+notas.sqlite
+personas.sqlite
+NebulaFlix-*.zip
+fuente/pruebas/v.mkv

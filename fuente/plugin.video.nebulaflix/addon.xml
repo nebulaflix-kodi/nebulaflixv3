@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.nebulaflix" name="NebulaFlix · Filas" version="5.1.1" provider-name="NebulaFlix">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="plugin.video.nebula" version="0.1.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.ui.screensaver" library="salvapantallas.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="es_ES">Filas de la portada de NebulaFlix, sacadas de Nebula</summary>
+        <summary lang="en_GB">Home rows for the NebulaFlix skin, taken from Nebula</summary>
+        <description lang="es_ES">Complemento de apoyo de la skin NebulaFlix. Lee las listas de Nebula a través de Kodi y deja solo las películas y series (sin «Ordenar y filtrar» ni «Página siguiente»), para usarlas como filas de la portada. No modifica Nebula: todo se sigue reproduciendo con Nebula.</description>
+        <description lang="en_GB">Helper for the NebulaFlix skin. Reads Nebula lists through Kodi and keeps only the movies and shows, for use as home rows. Nebula itself is not modified.</description>
+        <platform>all</platform>
+        <news>5.1: calendario, logotipos y fotos también con TMDB Helper 5; elegir versión en una sola ventana. 5.0: filtros, búsqueda por actor o director, calendario, «No me interesa», etiquetas de audio, temporizador de apagado y actualización automática. 4.3: todo sigue donde se dejó, reconexión si se corta la red y botón «Siguiente episodio». 4.2: «Quedan 5 capítulos», «¿Seguís ahí?» y salvapantallas para OLED. 4.1: notas de IMDb y Rotten Tomatoes. 4.0: diseño nuevo.</news>
+        <license>GPL-2.0-only</license>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

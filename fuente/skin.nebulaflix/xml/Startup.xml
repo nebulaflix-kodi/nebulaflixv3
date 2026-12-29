@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="startup">
+  <onload condition="!Skin.HasSetting(noPrimeraVez)">RunScript(special://skin/scripts/first_run.py)</onload>
+  <onload>Setproperty(startup,si,home)</onload>
+  <!-- sin vídeo de inicio no hay nada que esperar; si lo hay, sale el temporizador al terminar -->
+  <onload condition="!Player.HasMedia">ReplaceWindow($INFO[System.StartupWindow])</onload>
+  <controls>
+    <control type="videowindow" >
+        <visible>True</visible>
+        <include>FullScreenDimensions</include>
+    </control>
+    <control type="image">
+      <width>$INFO[System.ScreenWidth]</width>
+      <height>$INFO[System.ScreenHeight]</height>
+      <texture colordiffuse="BFFFFFFF">special://skin/media/NebulaFlix/startup.png</texture>
+      <visible>Integer.IsGreater(Skin.TimerElapsedSecs(splashtimer),1) + !Player.Playing</visible>
+    </control>
+  </controls>
+</window>

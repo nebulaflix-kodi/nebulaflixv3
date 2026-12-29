@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+	<onload>ClearProperty(botonOsd,home)</onload>
+	<onunload>SendClick(603)</onunload>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<depth>DepthOSD</depth>
+	<controls>
+		<control type="button">
+			<description>background close area</description>
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>280</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<include>Animation_BottomSlide</include>
+			<bottom>0</bottom>
+			<height>180</height>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<!--Texto encima botones ayuda grupo derecha-->
+			<control type="label"> 
+				<centerright>230</centerright>
+				<top>130</top>
+				<font>font20_title</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<width max="350">auto</width>
+				<height>50</height>
+				<label>$VAR[OSDHelpTextVar]</label>
+				<shadowcolor>black</shadowcolor>
+			</control>
+		
+			<!--Grupo de Controles izq-->
+			<control type="group" id="200">
+				<include>Animation_BottomSlide</include>
+				<control type="grouplist" id="201">
+					<animation effect="slide" end="82,0" time="0" condition="$EXP[OSD5]">Conditional</animation>
+					<left>5%</left>
+					<top>80</top>
+					<width>100%</width>
+					<height>135</height>
+					<itemgap>10</itemgap>
+					<scrolltime tween="sine">200</scrolltime>
+					<orientation>horizontal</orientation>
+					<onup>87</onup>
+					<ondown>noop</ondown>
+					<onleft>70048</onleft>
+					<onright condition="Control.IsVisible(70049)">70049</onright>
+					<onright condition="!Control.IsVisible(70049)">804</onright>
+
+					<!--anterior-->
+					<control type="radiobutton" id="600"> 
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/prevtrack.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/prevtrack.png" />
+							<param name="height">50</param>
+							<param name="width">50</param>
+						</include>
+						<onclick>PlayerControl(Previous)</onclick>
+						<visible>Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]</visible>
+					</control>	
+
+					<!--hacia atras-->
+
+					<!--seek -10 -->
+					<control type="radiobutton" id="601">
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/10tempo.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/10tempo.png" />
+							<param name="height">50</param>
+							<param name="width">50</param>
+							<param name="radioposx">1</param>
+							<param name="radioposy">50</param>
+						</include>
+						<onclick>Seek(-10)</onclick>
+					</control>
+
+					<!--PLAY BOTON-->
+					<control type="group" id="698">
+						<width>100</width>
+						<height>100</height>
+						
+						<visible>Player.PauseEnabled</visible>
+						<!--play-->
+						<control type="button" id="602"> 
+							<left>0</left>
+							<top>-20</top>
+							<width>100</width>
+							<height>100</height>
+							<label></label>
+							<font></font>
+							<texturefocus colordiffuse="button_focus">NebulaFlix/OSD/play.png</texturefocus>
+							<animation center="38,38" effect="zoom" end="100" reversible="false" start="95" time="480" tween="back" condition="Control.HasFocus(602)">Conditional</animation>
+							<texturenofocus>NebulaFlix/OSD/play.png</texturenofocus>
+							<onleft>601</onleft>
+							<onright>603</onright>
+							<onup>87</onup>
+							<ondown>noop</ondown>
+							<onclick>PlayerControl(Play)</onclick>
+							<visible>Player.Paused</visible>
+						</control>
+						<!--pause-->
+						<control type="button" id="602"> 
+							<animation center="38,38" effect="zoom" end="100" reversible="false" start="95" time="480" tween="back" condition="Control.HasFocus(602)">Conditional</animation>
+							<left>0</left>
+							<top>-20</top>
+							<width>100</width>
+							<height>100</height>
+							<label></label>
+							<font></font>
+							<texturefocus colordiffuse="button_focus">NebulaFlix/OSD/pause.png</texturefocus>
+							<texturenofocus>NebulaFlix/OSD/pause.png</texturenofocus>
+							<onleft>601</onleft>
+							<onright>603</onright>
+							<onup>87</onup>
+							<ondown>noop</ondown>
+							<onclick>PlayerControl(Play)</onclick>
+							<visible>Player.Playing</visible>
+						</control>
+					</control>
+
+					<!--seek +10 -->
+					<control type="radiobutton" id="603">
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/tempo10.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/tempo10.png" />
+							<param name="height">50</param>
+							<param name="width">50</param>
+							<param name="radioposx">1</param>
+							<param name="radioposy">50</param>
+							
+						</include>
+						<onclick>Seek(10)</onclick>
+					</control>
+
+					<!--stop-->
+					<control type="radiobutton" id="604"> 
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/stop.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/stop.png" />
+							<param name="height">50</param>
+							<param name="width">50</param>
+							<param name="radioposx">1</param>
+							<param name="radioposy">50</param>
+							
+						</include>
+						<onclick>PlayerControl(Stop)</onclick>
+					</control>
+
+					<!--posterior-->
+					<control type="radiobutton" id="607"> 
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/nexttrack.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/nexttrack.png" />
+							<param name="height">50</param>
+							<param name="width">50</param>
+							<param name="radioposx">1</param>
+							<param name="radioposy">50</param>
+						</include>
+						<onclick>PlayerControl(Next)</onclick>
+						<visible>Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | PVR.IsTimeShift</visible>
+					</control>
+					
+					<!--grabacion-->
+					
+					<control type="radiobutton" id="608"> 
+						<textureradioonfocus colordiffuse="button_focus_flix">NebulaFlix/OSD/recordon_fo.png</textureradioonfocus>
+						<textureradioonnofocus>NebulaFlix/OSD/recordon.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="white">NebulaFlix/OSD/recordoff_fo.png</textureradioofffocus>
+						<textureradiooffnofocus>NebulaFlix/OSD/recordoff.png</textureradiooffnofocus>
+						<texturefocus colordiffuse="button_focus_flix">osd/fullscreen/buttons/button-fo.png</texturefocus>
+						<width>50</width>
+						<animation center="38,38" effect="zoom" end="100" reversible="false" start="95" time="480" tween="back">Focus</animation>
+						<height>50</height>
+						<radiowidth>50</radiowidth>
+						<radioheight>50</radioheight>
+						<font></font>
+						<texturenofocus />
+						<radioposx>1</radioposx>
+						<radioposy>0</radioposy>
+						<selected>!PVR.IsRecordingPlayingChannel</selected>
+						<onclick>PVR.ToggleRecordPlayingChannel</onclick>
+						<visible>PVR.CanRecordPlayingChannel</visible>
+						<visible>VideoPlayer.Content(livetv)</visible>
+					</control>
+				</control>
+
+				<control type="grouplist" id="202">
+					<animation effect="slide" end="-122,0" time="0" condition="$EXP[OSD5]">Conditional</animation>																
+					<right>70</right>
+					<top>80</top>
+					<width>100%</width>
+					<height>135</height>
+					<align>right</align>
+					<itemgap>10</itemgap>
+					<scrolltime tween="sine">200</scrolltime>
+					<orientation>horizontal</orientation>
+					<onup>87</onup>
+					<ondown condition="Control.HasFocus(70043)">11104</ondown>
+					<ondown condition="Control.HasFocus(704)">12104</ondown>
+					<ondown condition="Control.HasFocus(255)">13103</ondown>
+					<onleft>608</onleft>
+					<onright>602</onright>
+					<control type="group" id="70050">
+						<description>solo en los capítulos de Nebula que tienen otro detrás (lo dice el servicio: siguiente.py)</description>
+						<width>340</width>
+						<height>76</height>
+						<visible>!String.IsEmpty(Window(home).Property(nbSiguiente))</visible>
+						<control type="button" id="70049">
+							<top>6</top>
+							<width>330</width>
+							<height>60</height>
+							<label />
+							<texturefocus border="12">NebulaFlix/v5/boton.png</texturefocus>
+							<texturenofocus border="12" colordiffuse="8C6D6D6E">NebulaFlix/v5/boton.png</texturenofocus>
+							<onleft condition="Control.IsVisible(607)">607</onleft>
+							<onleft condition="!Control.IsVisible(607)">604</onleft>
+							<onright condition="Control.IsVisible(70042)">70042</onright>
+							<onright condition="!Control.IsVisible(70042)">70043</onright>
+							<onup>87</onup>
+							<ondown>noop</ondown>
+							<onclick>SetProperty(nbPasar,1,home)</onclick>
+							<onclick>Dialog.Close(videoosd)</onclick>
+							<visible>!String.IsEmpty(Window(home).Property(nbSiguiente))</visible>
+						</control>
+						<control type="image">
+							<left>22</left>
+							<top>23</top>
+							<width>26</width>
+							<height>26</height>
+							<texture colordiffuse="FF141414">NebulaFlix/v5/i_siguiente.png</texture>
+							<visible>Control.HasFocus(70049)</visible>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>6</top>
+							<width>262</width>
+							<height>60</height>
+							<aligny>center</aligny>
+							<font>nb_boton</font>
+							<textcolor>FF141414</textcolor>
+							<label>Siguiente episodio</label>
+							<visible>Control.HasFocus(70049)</visible>
+						</control>
+						<control type="image">
+							<left>22</left>
+							<top>23</top>
+							<width>26</width>
+							<height>26</height>
+							<texture colordiffuse="FFFFFFFF">NebulaFlix/v5/i_siguiente.png</texture>
+							<visible>!Control.HasFocus(70049)</visible>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>6</top>
+							<width>262</width>
+							<height>60</height>
+							<aligny>center</aligny>
+							<font>nb_boton</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<label>Siguiente episodio</label>
+							<visible>!Control.HasFocus(70049)</visible>
+						</control>
+					</control>
+					<control type="radiobutton" id="804"> 
+						<include content="OSDButton">
+							<param name="texturenofocus" value="osd/fullscreen/buttons/home.png"/>
+							<param name="texturefocus" value="osd/fullscreen/buttons/home.png" />
+							<param name="height">50</param>
+							<param name="width">50</param>
+							<param name="radioposx">1</param>
+							<param name="radioposy">50</param>
+							
+						</include>
+						<onclick>PlayerControl(ShowVideoMenu)</onclick>
+						<visible>VideoPlayer.HasMenu</visible>
+					</control>
+					<control type="radiobutton" id="70040"> 
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/channellist.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/channellist.png" />							
+						</include>
+						<onclick>Dialog.Close(VideoOSD)</onclick>
+						<onclick>ActivateWindow(PVROSDChannels)</onclick>
+						<visible>VideoPlayer.Content(livetv)</visible>
+					</control>
+
+					<control type="radiobutton" id="70041"> 
+						<include content="OSDButton">
+							<param name="texturenofocus" value="NebulaFlix/OSD/epg.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/epg.png" />
+						</include>
+						<onclick>Dialog.Close(VideoOSD)</onclick>
+						<onclick>ActivateWindow(pvrchannelguide)</onclick>
+						<visible>VideoPlayer.Content(livetv) + VideoPlayer.HasEPG</visible>
+					</control>
+
+					<control type="radiobutton" id="70042">
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/playlist.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/playlist.png" />
+						</include>
+						<onclick>Dialog.Close(all, true)</onclick>
+						<onclick>ActivateWindow(videoplaylist)</onclick>
+						<visible>Integer.IsGreater(Playlist.Length(video),1)</visible>
+					</control>
+					<control type="radiobutton" id="70043">
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/info.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/info.png" />
+						</include>
+						<onclick>ActivateWindow(PlayerProcessInfo)</onclick>
+					</control>
+					<control type="radiobutton" id="70044">
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/bookmarks.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/bookmarks.png" />
+						</include>
+						<onclick>ActivateWindow(videobookmarks)</onclick>
+						<visible>!VideoPlayer.Content(livetv)</visible>
+					</control>
+					<control type="radiobutton" id="70045">
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/teletext.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/teletext.png" />
+						</include>
+						<onclick>Dialog.Close(VideoOSD)</onclick>
+						<onclick>ActivateWindow(Teletext)</onclick>
+						<visible>VideoPlayer.HasTeletext</visible>
+					</control>
+					<control type="radiobutton" id="70046">
+					<onfocus>ClearProperty(botonOsd,home)</onfocus>
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/subtitles.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/subtitles.png" />
+						</include>
+						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+						<visible>!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles</visible>
+					</control>
+					<control type="radiobutton" id="70047">
+						<onup>13100</onup>
+						<onfocus>ClearProperty(botonOsd,home)</onfocus>
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/stereoscopic.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/stereoscopic.png" />
+						</include>
+						<visible>VideoPlayer.IsStereoscopic</visible>
+						<onclick>SetProperty(settingslist_content,3d,home)</onclick>
+						<onclick>SetProperty(settingslist_header,$LOCALIZE[36501],home)</onclick>
+						<onclick>ActivateWindow(1101)</onclick>
+					</control>
+					<control type="group" id="70051">
+						<width>76</width>
+						<height>76</height>
+						<visible>!VideoPlayer.Content(LiveTV)</visible>
+						<control type="button" id="70047">
+							<width>76</width>
+							<height>76</height>
+							<label />
+							<texturefocus />
+							<texturenofocus />
+							<onfocus>ClearProperty(botonOsd,home)</onfocus>
+							<onup>11100</onup>
+							<ondown>noop</ondown>
+							<onleft condition="Control.IsVisible(70046)">70046</onleft>
+							<onleft condition="!Control.IsVisible(70046)">70043</onleft>
+							<onright>70048</onright>
+							<onclick>RunPlugin(plugin://plugin.video.nebulaflix/?do=apagado)</onclick>
+							<visible>!VideoPlayer.Content(LiveTV)</visible>
+						</control>
+						<control type="image">
+							<width>76</width>
+							<height>76</height>
+							<texture colordiffuse="button_focus">NebulaFlix/v5/i_luna_osd.png</texture>
+							<visible>Control.HasFocus(70047)</visible>
+						</control>
+						<control type="image">
+							<width>76</width>
+							<height>76</height>
+							<texture>NebulaFlix/v5/i_luna_osd.png</texture>
+							<visible>!Control.HasFocus(70047) + String.IsEmpty(Window(home).Property(nbApagar))</visible>
+						</control>
+						<control type="image">
+							<width>76</width>
+							<height>76</height>
+							<texture colordiffuse="FFF5C518">NebulaFlix/v5/i_luna_osd.png</texture>
+							<visible>!Control.HasFocus(70047) + !String.IsEmpty(Window(home).Property(nbApagar))</visible>
+						</control>
+					</control>
+					<control type="radiobutton" id="70048">
+						<onfocus>ClearProperty(botonOsd,home)</onfocus>
+						<onup>11100</onup>
+						<include content="OSDButton">
+								<param name="texturenofocus" value="NebulaFlix/OSD/settings.png"/>
+							<param name="texturefocus" value="NebulaFlix/OSD/settings.png" />
+						</include>
+						<onclick>SetProperty(settingslist_content,osd,home)</onclick>
+						<onclick>SetProperty(settingslist_header,$LOCALIZE[5],home)</onclick>
+						<onclick>ActivateWindow(1101)</onclick>
+					</control>
+				</control>
+			</control>
+
+			<!--barra seleccion deslizante-->
+			<control type="group" id="6000">
+				<top>60</top>
+				<animation type="WindowOpen" condition="!Window.IsVisible(fullscreeninfo)" reversible="False">
+					<effect type="fade" start="0" end="100" time="200"/>
+					<effect type="slide" start="0,200" end="0,0" time="200" tween="cubic" easing="out" />
+				</animation>
+				<animation type="WindowClose" condition="!Window.IsVisible(fullscreeninfo)" reversible="False">
+					<effect type="fade" start="100" end="0" time="100"/>
+					<effect type="slide" start="0,0" end="0,200" time="100" tween="cubic" easing="out" />
+				</animation>
+				<animation type="WindowOpen" condition="Window.IsVisible(fullscreeninfo)" reversible="False">
+					<effect type="fade" start="0" end="100" time="200"/>
+				</animation>
+				<animation type="WindowClose" condition="Window.IsVisible(fullscreeninfo)" reversible="False">
+					<effect type="fade" start="100" end="0" time="100"/>
+				</animation>
+				<visible>Player.SeekEnabled</visible>
+				<control type="button" id="87"> <!--control boton desplazamiento-->
+					<include>HiddenObject</include>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<onleft>StepBack</onleft>
+					<onright condition="!Player.Paused">StepForward</onright>
+					<onright condition="Player.Paused">PlayerControl(FrameAdvance(1))</onright>
+				</control>
+				<control type="slider">
+					<description>por dónde va, en el diseño nuevo</description>
+					<top>-11</top>
+					<left>10%</left>
+					<width>80%</width>
+					<height>26</height>
+					<texturesliderbar colordiffuse="00FFFFFF">NebulaFlix/v5/punto.png</texturesliderbar>
+					<textureslidernib>NebulaFlix/v5/punto.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="FFE50914">NebulaFlix/v5/punto.png</textureslidernibfocus>
+					<info>Player.Progress</info>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<action>seek</action>
+					<visible>!Control.HasFocus(87) + $EXP[OSD5]</visible>
+				</control>
+				<control type="slider">
+					<description>por dónde va, en el diseño nuevo</description>
+					<top>-11</top>
+					<left>10%</left>
+					<width>80%</width>
+					<height>26</height>
+					<texturesliderbar colordiffuse="00FFFFFF">NebulaFlix/v5/punto.png</texturesliderbar>
+					<textureslidernib colordiffuse="FFE50914">NebulaFlix/v5/punto.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="FFE50914">NebulaFlix/v5/punto.png</textureslidernibfocus>
+					<info>Player.Progress</info>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<action>seek</action>
+					<visible>Control.HasFocus(87) + $EXP[OSD5]</visible>
+				</control>
+				<control type="slider"><!--icon barra izq principio barra sin focus-->
+					<top>-25</top>
+					<left>10%</left>
+					<width>80%</width>
+					<height>26</height>
+					<label>prueba</label>
+					<texturesliderbar colordiffuse="00FFFFFF">NebulaFlix/OSD/seek.png</texturesliderbar>
+					<textureslidernib>NebulaFlix/OSD/seek.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="button_focus">NebulaFlix/OSD/seek.png</textureslidernibfocus>
+					<info>Player.Progress</info>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<action>seek</action>
+					<visible>!Control.HasFocus(87) + !VideoPlayer.Content(LiveTV) + !$EXP[OSD5]</visible>
+				</control>
+				<control type="slider"> <!--icon barra izq principio barra con focus-->
+					<top>-25</top>
+					<left>10%</left>
+					<width>80%</width>
+					<height>26</height>
+					<texturesliderbar colordiffuse="00FFFFFF">NebulaFlix/OSD/seek.png</texturesliderbar>
+					<textureslidernib colordiffuse="button_focus">NebulaFlix/OSD/seek.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="button_focus">NebulaFlix/OSD/seek.png</textureslidernibfocus>
+					<info>Player.Progress</info>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<action>seek</action>
+					<visible>Control.HasFocus(87) + !VideoPlayer.Content(LiveTV) + !$EXP[OSD5]</visible>
+				</control>
+
+				<control type="slider"><!--icon barra izq principio barra sin focus + tv-->
+					<top>-25</top>
+					<left>10%</left>
+					<width>80%</width>
+					<height>26</height>
+					<label>prueba</label>
+					<texturesliderbar colordiffuse="00FFFFFF">NebulaFlix/OSD/seek.png</texturesliderbar>
+					<textureslidernib>NebulaFlix/OSD/seek.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="button_focus">NebulaFlix/OSD/seek.png</textureslidernibfocus>
+					<info>PVR.TimeshiftProgressPlayPos</info>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<action>pvr.seek</action>
+					<visible>!Control.HasFocus(87) + VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				
+				<control type="slider"> <!--icon barra izq principio barra con focus + tv-->
+					<top>-25</top>
+					<left>10%</left>
+					<width>80%</width>
+					<height>26</height>
+					<texturesliderbar colordiffuse="00FFFFFF">NebulaFlix/OSD/seek.png</texturesliderbar>
+					<textureslidernib colordiffuse="button_focus">NebulaFlix/OSD/seek.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="button_focus">NebulaFlix/OSD/seek.png</textureslidernibfocus>
+					<info>PVR.TimeshiftProgressPlayPos</info>
+					<onup>200</onup>
+					<ondown>200</ondown>
+					<action>pvr.seek</action>
+					<visible>Control.HasFocus(87) + VideoPlayer.Content(LiveTV)</visible>
+				</control>
+				
+			</control>
+		</control>
+	
+	</controls>
+</window>

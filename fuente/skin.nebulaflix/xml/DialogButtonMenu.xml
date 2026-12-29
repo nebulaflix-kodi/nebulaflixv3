@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<onload>SetFocus(9001,0)</onload>
+	<defaultcontrol always="true">9001</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<width>600</width>
+			<centertop>50%</centertop>
+			<height>700</height>
+			<include content="DialogBackgroundCommonsNebula">
+				<param name="width" value="600" />
+				<param name="height" value="500" />
+				<param name="header_label" value="$LOCALIZE[31072]" />
+				<param name="header_id" value="2" />
+			</include>
+			
+			<control type="panel" id="9001">
+				<include>ButtonMenuList</include>
+				<content>
+					<item>
+						<label>$LOCALIZE[13016]</label>
+						<onclick>Powerdown()</onclick>
+						<visible>System.CanPowerDown</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13011]</label>
+						<onclick>Suspend()</onclick>
+						<visible>System.CanSuspend</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13013]</label>
+						<onclick>Reset()</onclick>
+						<visible>System.CanReboot</visible>
+					</item>
+					<item>
+						<label>$VAR[nbTemporizador]</label>
+						<onclick>Dialog.Close(shutdownmenu)</onclick>
+						<onclick>RunPlugin(plugin://plugin.video.nebulaflix/?do=apagado)</onclick>
+					</item>
+					<item>
+						<label>Salir de Kodi</label>
+						<onclick>Quit()</onclick>
+						<visible>System.Platform.Windows</visible>
+					</item>
+				</content>
+			</control>
+			<include content="UpDownArrows">
+				<param name="container_id" value="9001" />
+				<param name="posx" value="260" />
+				<param name="up_posy" value="-30" />
+				<param name="down_posy" value="410" />
+			</include>
+		</control>
+	</controls>
+</window>

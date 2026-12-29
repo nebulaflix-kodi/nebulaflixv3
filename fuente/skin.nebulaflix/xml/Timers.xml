@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timers>
+
+    <timer>
+        <name>splashtimer</name>
+        <description>Timer for displaying the splash screen while skin starts up</description>
+        <start reset="true">Window.IsActive(startup)</start>
+        <stop>
+            !Player.HasMedia |
+            Integer.IsGreater(Skin.TimerElapsedSecs(splashtimer), 300)
+        </stop>
+        <onstop>ReplaceWindow($INFO[System.StartupWindow])</onstop>
+    </timer>
+
+    <timer>
+        <name>autoclosevideoosd</name>
+        <description>Timer to auto close the video OSD (if enabled in the skin settings)</description>
+        <start reset="true">Window.IsActive(videoosd) + Skin.HasSetting(OSDAutoClose) + !String.IsEqual(window(home).Property(settingslist_content),osd) + !Window.IsActive(osdsubtitlesettings) + !Window.IsActive(osdaudiosettings) + !Window.IsActive(osdvideosettings) + !Window.IsActive(OSDCMSSettings)</start>
+        <reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 1) | String.IsEqual(window(home).Property(settingslist_content),osd) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(OSDCMSSettings)</reset>
+        <stop>!Window.IsActive(videoosd) | String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 4) | !String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd),Skin.Numeric(OSDAutoCloseTime))</stop>
+        <onstop condition="!Player.Paused">Dialog.Close(videoosd)</onstop>
+    </timer>
+
+    <timer>
+        <name>autotrailer</name>
+        <start reset="false"> !Player.HasMedia + [!String.IsEmpty(ListItem.Trailer) | !String.IsEmpty(ListItem.Property(nbj))] + !Window.IsActive(DialogBusy.xml) + !Window.IsActive(DialogSelect.xml) + !Window.IsActive(Custom_1193_Context.xml) +
+            [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | !String.IsEmpty(ListItem.Property(nbj))] +
+            [
+               [Control.HasFocus(50) | Control.HasFocus(502)  | Control.HasFocus(504)] |
+               [Window.IsVisible(home) + [Integer.IsGreater(system.currentcontrolid,220000) + Integer.IsLess(system.currentcontrolid,230000)] | [Integer.IsGreater(system.currentcontrolid,260000) + Integer.IsLess(system.currentcontrolid,280000)]]
+            ]+
+               !String.IsEmpty(Skin.String(timerautotrailer)) +
+                [
+                    [System.IdleTime(5) + String.IsEqual(Skin.String(timerautotrailer),5)] |
+                    [System.IdleTime(7) + String.IsEqual(Skin.String(timerautotrailer),7)] |
+                    [System.IdleTime(10) + String.IsEqual(Skin.String(timerautotrailer),10)] |
+                    [System.IdleTime(15) + String.IsEqual(Skin.String(timerautotrailer),15)] |
+                    [System.IdleTime(20) + String.IsEqual(Skin.String(timerautotrailer),20)] |
+                    [System.IdleTime(30) + String.IsEqual(Skin.String(timerautotrailer),30)]
+                ]
+        </start>
+        <stop>!System.IdleTime(1) + [Player.HasMedia | !Player.HasMedia + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autotrailer), 15)]</stop>
+        <onstart>PlayMedia($VAR[nbTrailer],1)</onstart>
+        <onstart>Setproperty(videoInWindow,true,home)</onstart>
+        <onstop>ClearProperty(videoInWindow,home)</onstop>
+        <onstop>Stop</onstop>
+    </timer>
+
+    <timer>
+        <name>autoscroll_spotlight</name>
+        <start reset="true">String.IsEqual(Container(9000).ListItem.Property(widget),NebulaSpotlight) + Integer.IsGreater(system.currentcontrolid,250000) + !Window.IsActive(DialogSelect.xml) + !Window.IsActive(Custom_1193_Context.xml)</start>
+        <reset>!System.IdleTime(1)</reset>
+        <stop>Integer.IsLess(system.currentcontrolid,250000) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoscroll_spotlight), 8)</stop>
+        <onstart>Action(right)</onstart>
+    </timer>
+    <timer>
+        <name>entrar_carrusel</name>
+        <description>Si te quedas sobre una sección de carrusel en el menú, el carrusel coge el foco y empieza a pasar solo</description>
+        <start reset="true">Window.IsActive(home) + Control.HasFocus(9000) + String.IsEqual(Container(9000).ListItem.Property(widget),NebulaSpotlight) + System.IdleTime(4) + !System.HasActiveModalDialog</start>
+        <stop>true</stop>
+        <onstart>SetFocus(25000)</onstart>
+    </timer>
+    <timer>
+        <name>seccion_viva</name>
+        <description>La sección en la que te paras (o en la que entras) pasa de su copia a los datos de Nebula</description>
+        <start reset="true">Window.IsActive(home) + !String.IsEmpty(Window(home).Property(nbListo)) + !String.IsEqual(Window(home).Property(nbUltima),Container(9000).ListItem.Property(id)) + [System.IdleTime(1) | !Control.HasFocus(9000)]</start>
+        <stop>true</stop>
+        <onstart>SetProperty(nbViva.$INFO[Container(9000).ListItem.Property(id)],1,home)</onstart>
+        <onstart>AlarmClock(nbVista,SetProperty(nbVista.$INFO[Container(9000).ListItem.Property(id)],1,home),00:01,silent)</onstart>
+        <onstart>SetProperty(nbUltima,$INFO[Container(9000).ListItem.Property(id)],home)</onstart>
+    </timer>
+    <timer>
+        <name>fila_viva</name>
+        <description>La fila en la que te paras, o por la que te mueves, pasa de su copia a los datos de Nebula</description>
+        <start reset="true">Window.IsActive(home) + !String.IsEmpty(Window(home).Property(nbListo)) + Integer.IsGreater(System.CurrentControlID,221000) + Integer.IsLess(System.CurrentControlID,250000) + !String.IsEqual(Window(home).Property(nbFila),System.CurrentControlID) + [System.IdleTime(1) | Integer.IsGreater(Container.CurrentItem,1)]</start>
+        <stop>true</stop>
+        <onstart>SetProperty(nbFila,$INFO[System.CurrentControlID],home)</onstart>
+    </timer>
+    <timer>
+        <name>viendo</name>
+        <description>Mientras se ve un vídeo no hay filas vivas: al pararlo, Kodi las reharía todas a la vez</description>
+        <start reset="true">Window.IsActive(fullscreenvideo) + String.IsEmpty(Window(home).Property(nbPausa))</start>
+        <stop>true</stop>
+        <onstart>ClearProperty(nbFila,home)</onstart>
+        <onstart>ClearProperty(nbTodas,home)</onstart>
+        <onstart>SetProperty(nbPausa,1,home)</onstart>
+    </timer>
+    <timer>
+        <name>foco_portada</name>
+        <description>Al arrancar (y solo entonces: al volver de una serie o de un vídeo se queda donde estaba), el foco va a «Reproducir» del título destacado</description>
+        <start reset="true">Window.IsActive(home) + [!Skin.HasSetting(nbClasico) + !Skin.HasSetting(nbSinPortada) + Skin.HasSetting(nbPortadas) + String.IsEqual(Container(9000).ListItem.Property(widget),PersonalWidgetList) + !String.IsEmpty(Container(28100).ListItemAbsolute(0).Property(nbi)) + !ControlGroup(22000).HasFocus()] + String.IsEmpty(System.CurrentControlID) + String.IsEmpty(Window(home).Property(nbFoco))</start>
+        <stop>true</stop>
+        <onstart>SetFocus(28001)</onstart>
+        <onstart>SetProperty(nbFoco,1,home)</onstart>
+    </timer>
+    <timer>
+        <name>primera</name>
+        <description>Apunta con qué sección se abre el Inicio, para que la próxima vez su portada se lea la primera</description>
+        <start reset="true">Window.IsActive(home) + String.IsEmpty(Window(home).Property(nbPrimera)) + !String.IsEmpty(Container(9000).ListItem.Property(id))</start>
+        <stop>true</stop>
+        <onstart>Skin.SetString(nbPrimera,$INFO[Container(9000).ListItem.Property(id)])</onstart>
+        <onstart>SetProperty(nbPrimera,1,home)</onstart>
+    </timer>
+    <timer>
+        <name>portada</name>
+        <description>Pasa al siguiente título destacado</description>
+        <start reset="true">Window.IsActive(home) + [!Skin.HasSetting(nbClasico) + !Skin.HasSetting(nbSinPortada) + Skin.HasSetting(nbPortadas) + String.IsEqual(Container(9000).ListItem.Property(widget),PersonalWidgetList) + !String.IsEmpty(Container(28100).ListItemAbsolute(0).Property(nbi)) + !ControlGroup(22000).HasFocus()] + !System.HasActiveModalDialog + !Skin.HasSetting(nbPortadaQuieta) + !Player.HasMedia</start>
+        <reset>!System.IdleTime(1)</reset>
+        <stop>!Window.IsActive(home) | ![!Skin.HasSetting(nbClasico) + !Skin.HasSetting(nbSinPortada) + Skin.HasSetting(nbPortadas) + String.IsEqual(Container(9000).ListItem.Property(widget),PersonalWidgetList) + !String.IsEmpty(Container(28100).ListItemAbsolute(0).Property(nbi)) + !ControlGroup(22000).HasFocus()] | System.HasActiveModalDialog | Player.HasMedia | [[Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(portada),18) + String.IsEqual(Container(28100).ListItem.Property(nbu),2)] | [Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(portada),30) + String.IsEqual(Container(28100).ListItem.Property(nbu),3)] | [Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(portada),9) + String.IsEmpty(Container(28100).ListItem.Property(nbu))]]</stop>
+        <onstop condition="[[Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(portada),18) + String.IsEqual(Container(28100).ListItem.Property(nbu),2)] | [Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(portada),30) + String.IsEqual(Container(28100).ListItem.Property(nbu),3)] | [Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(portada),9) + String.IsEmpty(Container(28100).ListItem.Property(nbu))]] + Window.IsActive(home) + [!Skin.HasSetting(nbClasico) + !Skin.HasSetting(nbSinPortada) + Skin.HasSetting(nbPortadas) + String.IsEqual(Container(9000).ListItem.Property(widget),PersonalWidgetList) + !String.IsEmpty(Container(28100).ListItemAbsolute(0).Property(nbi)) + !ControlGroup(22000).HasFocus()]">Control.Move(28100,1)</onstop>
+    </timer>
+    <timer>
+        <name>trailer_portada</name>
+        <description>Con el tráiler automático activado, también en el título destacado. Tras un minuto sin tocar nada no empieza otro</description>
+        <start reset="true">Window.IsActive(home) + [!Skin.HasSetting(nbClasico) + !Skin.HasSetting(nbSinPortada) + Skin.HasSetting(nbPortadas) + String.IsEqual(Container(9000).ListItem.Property(widget),PersonalWidgetList) + !String.IsEmpty(Container(28100).ListItemAbsolute(0).Property(nbi)) + !ControlGroup(22000).HasFocus()] + !System.HasActiveModalDialog + !Player.HasMedia + [Control.HasFocus(28001) | Control.HasFocus(28002) | Control.HasFocus(28003)] + !String.IsEmpty(Container(28100).ListItem.Property(nbj)) + !System.IdleTime(60) + [[System.IdleTime(5) + String.IsEqual(Skin.String(timerautotrailer),5)] | [System.IdleTime(7) + String.IsEqual(Skin.String(timerautotrailer),7)] | [System.IdleTime(10) + String.IsEqual(Skin.String(timerautotrailer),10)] | [System.IdleTime(15) + String.IsEqual(Skin.String(timerautotrailer),15)] | [System.IdleTime(20) + String.IsEqual(Skin.String(timerautotrailer),20)] | [System.IdleTime(30) + String.IsEqual(Skin.String(timerautotrailer),30)]]</start>
+        <stop>!System.IdleTime(1) | !Window.IsActive(home) | [!Player.HasMedia + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(trailer_portada),15)]</stop>
+        <onstart>PlayMedia(plugin://plugin.video.nebulaflix/?do=avance&amp;$INFO[Container(28100).ListItem.Property(nbj)],1)</onstart>
+        <onstart>SetProperty(videoInWindow,true,home)</onstart>
+        <onstop>ClearProperty(videoInWindow,home)</onstop>
+        <onstop condition="Window.IsActive(home) + Player.HasMedia">Stop</onstop>
+    </timer>
+    <timer>
+        <name>lista_nebula</name>
+        <description>Si nadie pone la ventana de versiones, se enseña la de Nebula</description>
+        <start reset="true">Window.IsActive(selectdialog) + !Skin.HasSetting(nbClasico) + String.Contains(Control.GetLabel(1),Elige versión) + String.IsEmpty(Window(home).Property(nbListaNebula)) + String.IsEmpty(Window(home).Property(nbEligiendo))</start>
+        <stop>!Window.IsActive(selectdialog) | !String.IsEmpty(Window(home).Property(nbEligiendo)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lista_nebula),8)</stop>
+        <onstop condition="Window.IsActive(selectdialog) + String.IsEmpty(Window(home).Property(nbEligiendo))">SetProperty(nbListaNebula,1,home)</onstop>
+    </timer>
+</timers>

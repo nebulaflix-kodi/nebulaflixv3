@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">3</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<depth>DepthOSD</depth>
+	<onunload>ClearProperty(nbListaNebula,home)</onunload>
+	<controls>
+		<control type="image">
+			<left>-480</left>
+			<top>-270</top>
+			<width>2880</width>
+			<height>1620</height>
+			<texture colordiffuse="D9000000">NebulaFlix/v5/blanco.png</texture>
+			<visible>!Skin.HasSetting(nbClasico) + String.Contains(Control.GetLabel(1),Elige versión) + String.IsEmpty(Window(home).Property(nbListaNebula))</visible>
+		</control>
+		<control type="label">
+			<animation effect="fade" start="0" end="100" delay="700" time="200">WindowOpen</animation>
+			<top>510</top>
+			<width>1920</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>nb_fila</font>
+			<textcolor>FFD2D2D2</textcolor>
+			<label>Buscando versiones…</label>
+			<visible>!Skin.HasSetting(nbClasico) + String.Contains(Control.GetLabel(1),Elige versión) + String.IsEmpty(Window(home).Property(nbListaNebula)) + String.IsEmpty(Window(home).Property(nbEligiendo))</visible>
+		</control>
+		<control type="group">
+			<animation effect="fade" start="100" end="0" time="0" condition="!Skin.HasSetting(nbClasico) + String.Contains(Control.GetLabel(1),Elige versión) + String.IsEmpty(Window(home).Property(nbListaNebula))">Conditional</animation>
+		<include condition="![Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation)]">DefaultDialogSelectLayout</include>
+		<include condition="Window.IsActive(gamevideofilter)">GameDialogSelectFilterLayout</include>
+		<include condition="Window.IsActive(gamestretchmode)">GameDialogSelectViewLayout</include>
+		<include condition="Window.IsActive(gamevideorotation)">GameDialogSelectViewLayout</include>
+	</control>
+	</controls>
+</window>

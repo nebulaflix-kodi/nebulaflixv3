@@ -1,0 +1,58 @@
+# Cambios
+
+- **Skin 6.1.1 y Filas 5.1.1:** en Kodi 22 vuelve a seguir donde se dejó; abrir una serie ya no espera mientras Nebula actualiza su catálogo; tráiler en español también con TMDB Helper 5; un fallo suelto ya no para el servicio; el temporizador no apaga al despertar de una suspensión, y vale también para vídeos de otros complementos.
+- Skin 6.1.0 y Filas 5.1.0: calendario, logotipos y fotos también con TMDB Helper 5; el calendario pasa al menú contextual de las series y mira en el momento las fechas que falten; «Filtrar» pasa a un icono junto a la lupa; elegir versión, en una sola ventana; fuera «Hibernar».
+- Skin 6.0.0 y Filas 5.0.0: filtros; búsqueda por actor o director; calendario de tus series; «No me interesa»; ✓ en Mi lista; etiquetas de audio; elegir versión agrupada; temporizador de apagado; logotipos; actualización automática.
+- Skin 5.3.0 y Filas 4.3.0: todo sigue donde se dejó; reconexión si se corta la red; botón «Siguiente episodio»; «Desde el principio» en la ficha; arreglado un cierre de Kodi al empezar o parar un vídeo.
+- Skin 5.2.0 y Filas 4.2.0: en Complementos se vuelve a poder pasar de una fila a otra; textos apoyados abajo en todas las pantallas; «Quedan 5 capítulos»; «¿Seguís ahí?»; «Termina a las…» en la ficha; «Quitar de Seguir viendo»; salvapantallas para OLED; tráiler de España primero; las sinopsis que caben ya no se desplazan una línea.
+- Skin 5.1.0 y Filas 4.1.0: notas de IMDb y Rotten Tomatoes; datos debajo de la sinopsis; sinopsis entera, con desplazamiento; título de fila fijo y flecha; «Nuevos episodios»; «Porque has visto…»; iconos nuevos en la barra lateral; arranque más rápido que en la 5.0.0; la primera sesión prepara las filas de una en una.
+- Skin 5.0.0 y Filas 4.0.0: diseño nuevo (ver «El diseño nuevo»): título destacado, «Seguir viendo» con progreso, Top 10 con números, pantalla de series, ficha, búsqueda al momento, reproductor, tráiler automático y ajustes de diseño. El anterior queda como «Diseño clásico».
+- Skin 4.0.0 y Filas 3.0.0:
+  - al arrancar, el Inicio sale con sus carátulas en cuanto Kodi está listo: sin la espera de la pantalla de arranque y sin un proceso de Python por cada fila de cada sección (de unos 160 a unos 15);
+  - series, temporadas, «Seguir viendo» y «Mi lista» al instante cuando no ha cambiado nada en Nebula;
+  - transiciones entre ventanas sin esperas; los fondos de los títulos vecinos ya están cargados al moverse;
+  - «Más…» funciona de verdad: Kodi lo cambiaba por el suyo, que volvía a abrir los mismos títulos;
+  - una fila que estaba vacía (Mi lista) aparece sola al añadir el primer título, sin reiniciar;
+  - los estrenos llevan bien su número de TMDB (llevaban el de IMDb).
+- Skin 3.5.0 y Filas 2.6.0:
+  - aviso de siguiente episodio en los últimos segundos de cada capítulo, con dos estilos;
+  - Inicio y secciones más rápidos: las filas no esperan a Nebula tras actualizar su catálogo y las carátulas ya están guardadas al entrar;
+  - iconos del menú lateral al instante (uno ocupaba 2359×2351 píxeles; ahora 96×96);
+  - limpieza: 124 archivos y 72 piezas de código sin uso fuera, y menú generado cuatro veces más pequeño.
+- Skin 3.4.3 y Filas 2.5.0:
+  - mientras Nebula actualiza su catálogo, NebulaFlix no le pide nada en segundo plano y las filas salen con la copia anterior; si Nebula falla (catálogo bloqueado o Nebula actualizándose), se reintenta y, si sigue fallando, se usa la copia anterior en vez de dejar la fila vacía;
+  - «Preparar caché en TorBox» (Nebula 0.1.5 o posterior, con TorBox vinculado) en el menú contextual de películas, series y capítulos;
+  - sinopsis de capítulos: primero en castellano; si TMDB solo la tiene en inglés, se queda el resumen de la serie de Nebula.
+- Skin 3.4.2 y Filas 2.4.0: los datos de TMDB de los capítulos se piden en segundo plano al abrir la serie; la lista se completa sola al llegar y se guardan una semana.
+- Skin 3.4.1:
+  - la cabecera del Inicio (fondo, título y sinopsis) vuelve a salir en las series;
+  - al empezar un vídeo, el título sale entre las dos líneas rojas de arriba;
+  - al actualizar NebulaFlix · Filas, todas las filas se recargan con la versión nueva.
+- Skin 3.4.0 y Filas 2.3.0:
+  - capítulos con nombre, fecha, sinopsis e imagen de TMDB (con TMDB Helper);
+  - marcar capítulos y temporadas como vistos desde el menú contextual;
+  - «Más…» sigue donde acaba la fila, con su propio fondo;
+  - el botón de apagado ya no reinicia Kodi en LibreELEC; «Salir de Kodi» solo en Windows;
+  - título de lo que se ve en el reproductor;
+  - audio en español por defecto.
+- Skin 3.3.0 y Filas 2.2.0: «Ver tráiler» en el menú contextual.
+- Skin 3.2.0 y Filas 2.1.0: menú contextual con «Ficha completa (Embuary Info)» y «Listas relacionadas (TMDB Helper)», si están instalados.
+- Skin 3.1.0 y Filas 2.0.0:
+  - filas mucho más rápidas, con caché y precarga en segundo plano;
+  - «Más…» al final de cada fila;
+  - logotipo nuevo (fotograma rojo), sin «para Nebula».
+- Skin 3.0.0 y Filas 1.8.0:
+  - nueva sección Descubre (carrusel que pasa solo);
+  - Mi lista con lo que tienes a medias y lo guardado;
+  - logotipo y emblema nuevos;
+  - Complementos mucho más rápido;
+  - sin errores en el registro de Kodi al cargar la skin;
+  - menú generado con Skin Shortcuts dentro de la skin;
+  - estrenos con identificadores de TMDB e IMDb.
+- 2.7.0 / 1.7.0: Estrenos con filas por tipo, 4K y género; fuera la sección Top 10.
+- 2.6.x / 1.6.0: Estrenos por fecha de estreno; Inicio con lo mejor de cada categoría.
+- 2.5.0 / 1.5.0: Inicio con filas; 16 filas por sección; secciones 4K y Sorpréndeme; fuera Música y Especiales.
+- 2.4.0: un solo zip, con NebulaFlix · Filas dentro.
+- 2.3.x: aviso si falta Filas; menú de apagado; menús de Nebula visibles; menú ya generado.
+- 2.2.0 / 1.3.0: colores rojo y negro; filas que se renuevan solas.
+- 2.1.0 y anteriores: base Estuary Palantir adaptada a Nebula (la 1.x, sobre Arctic Horizon 2, queda sustituida).

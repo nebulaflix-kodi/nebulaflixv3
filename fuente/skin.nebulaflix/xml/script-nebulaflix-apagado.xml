@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aviso del temporizador. Lo lleva NebulaFlix · Filas: apagado.py -->
+<window type="dialog">
+	<defaultcontrol always="true">3001</defaultcontrol>
+	<zorder>1</zorder>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="140">WindowClose</animation>
+	<controls>
+<control type="image"><left>60</left><top>50</top><width>620</width><height>120</height><texture border="12" colordiffuse="F0202024">NebulaFlix/v5/boton.png</texture></control>
+<control type="image"><left>60</left><top>50</top><width>6</width><height>120</height><texture colordiffuse="FFE50914">NebulaFlix/v5/blanco.png</texture></control>
+<control type="group"><left>60</left><top>50</top>
+<control type="image"><left>28</left><top>34</top><width>52</width><height>52</height><texture>NebulaFlix/v5/i_luna.png</texture></control>
+<control type="label"><left>104</left><top>20</top><width>500</width><height>44</height><align>left</align><aligny>center</aligny><font>nb_capitulo</font><textcolor>FFFFFFFF</textcolor><label>Se apaga en $INFO[Window.Property(segundos)] segundos</label></control>
+<control type="label"><left>104</left><top>62</top><width>500</width><height>36</height><align>left</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFB8B8BC</textcolor><label>Pulsa cualquier tecla para seguir</label></control>
+</control>
+<control type="button" id="3001"><left>-10</left><top>-10</top><width>1</width><height>1</height><label /><texturefocus /><texturenofocus /></control>
+</controls>
+</window>

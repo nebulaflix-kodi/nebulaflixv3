@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<shortcuts>
+    <shortcut>
+        <label>Inicio</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulahome</defaultID>
+        <icon>NebulaFlix/iconsmenu/home.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Estrenos</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulaestrenos</defaultID>
+        <icon>NebulaFlix/iconsmenu/especial.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula) + !Skin.HasSetting(OcultarWidgetEstrenos)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Películas</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulapeliculas</defaultID>
+        <icon>NebulaFlix/iconsmenu/peliculas.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=movies",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Series</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulaseries</defaultID>
+        <icon>NebulaFlix/iconsmenu/series.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=series",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Dibujos</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebuladibujos</defaultID>
+        <icon>NebulaFlix/iconsmenu/dibujos.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Anime</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulaanime</defaultID>
+        <icon>NebulaFlix/iconsmenu/anime.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=series&amp;sort=popular&amp;category=Anime",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Documentales</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebuladocumentales</defaultID>
+        <icon>NebulaFlix/iconsmenu/documentales.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Documental",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>4K</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebula4k</defaultID>
+        <icon>NebulaFlix/iconsmenu/4k.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=recent&amp;quality=4k",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Sorpréndeme</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulasorprendeme</defaultID>
+        <icon>NebulaFlix/iconsmenu/sorprendeme.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=random&amp;media=movie",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula) + !Skin.HasSetting(OcultarWidgetSorprendeme)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Descubre</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebuladescubre</defaultID>
+        <icon>NebulaFlix/iconsmenu/descubre.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=random&amp;media=series",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Mi lista</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>menunebulamilista</defaultID>
+        <icon>NebulaFlix/iconsmenu/favoritos2.png</icon>
+        <action>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=mylist",return)</action>
+        <visible>System.AddonIsEnabled(plugin.video.nebula) + !Skin.HasSetting(OcultarWidgetMiLista)</visible>
+    </shortcut>
+    <shortcut>
+        <label>Complementos</label>
+        <label2>Common Shortcut</label2>
+        <defaultID>addons</defaultID>
+        <icon>NebulaFlix/iconsmenu/addons.png</icon>
+        <action>ActivateWindow(1100)</action>
+    </shortcut>
+</shortcuts>

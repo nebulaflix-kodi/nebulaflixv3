@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    
+    <include name="Object_Control">
+        <control type="$PARAM[control]" id="$PARAM[id]">
+            <nested />
+        </control>
+    </include>
+    
+    <include name="Vert_Red_Line">
+        <control type="image">
+            <top>-1</top>
+            <height>1</height>
+            <texture colordiffuse="44ff0000">NebulaFlix/background/white.png</texture>
+        </control>
+    </include>
+
+    <include name="Vert_Red_Line_5">
+        <include>Vert_Red_Line</include>
+        <include>Vert_Red_Line</include>
+        <include>Vert_Red_Line</include>
+        <include>Vert_Red_Line</include>
+        <include>Vert_Red_Line</include>
+    </include>
+
+    <include name="Horz_Red_Line">
+        <control type="image">
+            <left>-1</left>
+            <width>1</width>
+            <texture colordiffuse="44ff0000">NebulaFlix/background/white.png</texture>
+        </control>
+    </include>
+
+    <include name="Horz_Red_Line_5">
+        <include>Horz_Red_Line</include>
+        <include>Horz_Red_Line</include>
+        <include>Horz_Red_Line</include>
+        <include>Horz_Red_Line</include>
+        <include>Horz_Red_Line</include>
+    </include>
+
+    <include name="Overlay_InfoLabel">
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <nested />
+                <texturenofocus colordiffuse="panel_bg">NebulaFlix/background/white.png</texturenofocus>
+                <textoffsetx>0</textoffsetx>
+                <aligny>center</aligny>
+                <height>25</height>
+                <font>font_debug</font>
+                <align>left</align>
+                <textcolor>magenta</textcolor>
+                <width>auto</width>
+            </control>
+        </definition>
+    </include>
+
+    <include name="testers">
+        <left>300</left>
+        <control type="textbox">
+            <left>2%</left>
+            <top>2%</top>
+            <width>80%</width>
+            <height max="100%">auto</height>
+            <font>font25_narrow</font>
+            <shadowcolor>sombra_texto</shadowcolor>
+            <label>Ventana actual: $INFO[System.CurrentWindow] · control: $INFO[System.CurrentControlId][CR]Ruta: $INFO[Container.FolderPath][CR]Widget: $INFO[Container(9000).ListItem.Property(widget)] · $INFO[Container(9000).ListItem.Property(widgetPath.1)][CR]Elemento: $INFO[ListItem.Label] · $INFO[ListItem.DBTYPE] · $INFO[ListItem.FileNameAndPath][CR]Temporadas: $INFO[ListItem.Property(TotalSeasons)] · Episodios: $INFO[ListItem.Property(TotalEpisodes)] · Vistos: $INFO[ListItem.Property(WatchedEpisodes)][CR]Categoría: $INFO[ListItem.Property(Categoria)] · Calidad: $INFO[ListItem.VideoResolution] · Audio: $INFO[ListItem.AudioLanguage][CR]Nebula: $INFO[System.AddonVersion(plugin.video.nebula)] · Filas: $INFO[System.AddonVersion(plugin.video.nebulaflix)] · Recarga: $INFO[Window(home).Property(NebulaFlix.Reload)]</label>
+            <zorder>9999</zorder>
+        </control>
+    </include>
+</includes>

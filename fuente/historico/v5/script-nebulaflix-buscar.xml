@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Búsqueda al momento (diseño nuevo). La lleva NebulaFlix · Filas: buscar.py -->
+<window type="dialog">
+	<defaultcontrol always="true">3000</defaultcontrol>
+	<zorder>1</zorder>
+	<animation effect="fade" start="0" end="100" time="220">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="FF0B0B0C">NebulaFlix/v5/blanco.png</texture>
+		</control>
+		<control type="image">
+			<left>84</left>
+			<top>66</top>
+			<width>500</width>
+			<height>74</height>
+			<texture border="12" colordiffuse="FF1E1E20">NebulaFlix/v5/boton.png</texture>
+		</control>
+		<control type="image">
+			<left>84</left>
+			<top>136</top>
+			<width>500</width>
+			<height>4</height>
+			<texture colordiffuse="FFE50914">NebulaFlix/v5/blanco.png</texture>
+			<visible>Control.HasFocus(3001)</visible>
+		</control>
+		<control type="image">
+			<left>104</left>
+			<top>88</top>
+			<width>30</width>
+			<height>30</height>
+			<texture colordiffuse="FFB0B0B0">NebulaFlix/v5/i_lupa.png</texture>
+		</control>
+		<control type="edit" id="3001">
+			<left>148</left>
+			<top>66</top>
+			<width>424</width>
+			<height>74</height>
+			<aligny>center</aligny>
+			<font>nb_buscar</font>
+			<textoffsetx>4</textoffsetx>
+			<textcolor>FFFFFFFF</textcolor>
+			<focusedcolor>FFFFFFFF</focusedcolor>
+			<label />
+			<hinttext>[COLOR FF7C7C80]Título o persona[/COLOR]</hinttext>
+			<texturefocus />
+			<texturenofocus />
+			<onup>noop</onup>
+			<ondown>3000</ondown>
+		</control>
+		<control type="panel" id="3000">
+			<left>80</left>
+			<top>170</top>
+			<width>510</width>
+			<height>430</height>
+			<onleft>noop</onleft>
+			<onright condition="!String.IsEmpty(Window.Property(gente))">3200</onright>
+			<onright condition="String.IsEmpty(Window.Property(gente))">3100</onright>
+			<onup>3001</onup>
+			<ondown>3010</ondown>
+			<itemlayout width="84" height="70">
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<width>72</width>
+						<height>62</height>
+						<texture border="12" colordiffuse="FF1E1E20">NebulaFlix/v5/boton.png</texture>
+					</control>
+					<control type="label">
+						<left>4</left>
+						<top>4</top>
+						<width>72</width>
+						<height>62</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tecla</font>
+						<textcolor>FFE0E0E0</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>true</visible>
+					</control>
+			</itemlayout>
+			<focusedlayout width="84" height="70">
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<width>72</width>
+						<height>62</height>
+						<texture border="12" colordiffuse="FF1E1E20">NebulaFlix/v5/boton.png</texture>
+					</control>
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<width>72</width>
+						<height>62</height>
+						<texture border="12">NebulaFlix/v5/boton.png</texture>
+						<visible>Control.HasFocus(3000)</visible>
+					</control>
+					<control type="label">
+						<left>4</left>
+						<top>4</top>
+						<width>72</width>
+						<height>62</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tecla</font>
+						<textcolor>FF141414</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(3000)</visible>
+					</control>
+					<control type="label">
+						<left>4</left>
+						<top>4</top>
+						<width>72</width>
+						<height>62</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tecla</font>
+						<textcolor>FFE0E0E0</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(3000)</visible>
+					</control>
+			</focusedlayout>
+		</control>
+		<control type="button" id="3010">
+			<left>84</left>
+			<top>640</top>
+			<width>160</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>nb_dato_fuerte</font>
+			<textcolor>FFE0E0E0</textcolor>
+			<focusedcolor>FF141414</focusedcolor>
+			<label>Espacio</label>
+			<texturefocus border="12">NebulaFlix/v5/boton.png</texturefocus>
+			<texturenofocus border="12" colordiffuse="FF2A2A2C">NebulaFlix/v5/boton.png</texturenofocus>
+			<onleft>noop</onleft>
+			<onright>3011</onright>
+			<onup>3000</onup>
+			<ondown>3013</ondown>
+		</control>
+		<control type="button" id="3011">
+			<left>252</left>
+			<top>640</top>
+			<width>160</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>nb_dato_fuerte</font>
+			<textcolor>FFE0E0E0</textcolor>
+			<focusedcolor>FF141414</focusedcolor>
+			<label>Borrar</label>
+			<texturefocus border="12">NebulaFlix/v5/boton.png</texturefocus>
+			<texturenofocus border="12" colordiffuse="FF2A2A2C">NebulaFlix/v5/boton.png</texturenofocus>
+			<onleft>3010</onleft>
+			<onright>3012</onright>
+			<onup>3000</onup>
+			<ondown>3013</ondown>
+		</control>
+		<control type="button" id="3012">
+			<left>420</left>
+			<top>640</top>
+			<width>164</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>nb_dato_fuerte</font>
+			<textcolor>FFE0E0E0</textcolor>
+			<focusedcolor>FF141414</focusedcolor>
+			<label>Vaciar</label>
+			<texturefocus border="12">NebulaFlix/v5/boton.png</texturefocus>
+			<texturenofocus border="12" colordiffuse="FF2A2A2C">NebulaFlix/v5/boton.png</texturenofocus>
+			<onleft>3011</onleft>
+			<onright condition="!String.IsEmpty(Window.Property(gente))">3200</onright>
+			<onright condition="String.IsEmpty(Window.Property(gente))">3100</onright>
+			<onup>3000</onup>
+			<ondown>3013</ondown>
+		</control>
+		<control type="button" id="3013">
+			<left>84</left>
+			<top>724</top>
+			<width>246</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>nb_dato_fuerte</font>
+			<textcolor>FFE0E0E0</textcolor>
+			<focusedcolor>FF141414</focusedcolor>
+			<label>Más opciones</label>
+			<texturefocus border="12">NebulaFlix/v5/boton.png</texturefocus>
+			<texturenofocus border="12" colordiffuse="FF2A2A2C">NebulaFlix/v5/boton.png</texturenofocus>
+			<onleft>noop</onleft>
+			<onright>3014</onright>
+			<onup>3010</onup>
+			<ondown>noop</ondown>
+		</control>
+		<control type="button" id="3014">
+			<left>338</left>
+			<top>724</top>
+			<width>246</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>nb_dato_fuerte</font>
+			<textcolor>FFE0E0E0</textcolor>
+			<focusedcolor>FF141414</focusedcolor>
+			<label>Filtrar catálogo</label>
+			<texturefocus border="12">NebulaFlix/v5/boton.png</texturefocus>
+			<texturenofocus border="12" colordiffuse="FF2A2A2C">NebulaFlix/v5/boton.png</texturenofocus>
+			<onleft>3013</onleft>
+			<onright condition="!String.IsEmpty(Window.Property(gente))">3200</onright>
+			<onright condition="String.IsEmpty(Window.Property(gente))">3100</onright>
+			<onup>3010</onup>
+			<ondown>noop</ondown>
+		</control>
+		<control type="group">
+			<left>84</left>
+			<top>830</top>
+			<visible>Control.HasFocus(3100) | Control.HasFocus(3101)</visible>
+			<animation effect="fade" start="0" end="100" time="200">VisibleChange</animation>
+			<control type="textbox">
+				<width>500</width>
+				<height>80</height>
+				<aligny>bottom</aligny>
+				<font>nb_fila</font>
+				<label>$VAR[nbHallado]</label>
+			</control>
+			<control type="textbox">
+				<top>88</top>
+				<width>500</width>
+				<height>80</height>
+				<font>nb_texto_menor</font>
+				<textcolor>FFB0B0B0</textcolor>
+				<label>$VAR[nbHalladoDatos]</label>
+			</control>
+		</control>
+		<control type="label">
+			<left>660</left>
+			<top>66</top>
+			<width>800</width>
+			<height>74</height>
+			<aligny>center</aligny>
+			<font>nb_fila</font>
+			<label>Lo más popular ahora</label>
+			<visible>String.IsEmpty(Window.Property(escrito))</visible>
+		</control>
+		<control type="label">
+			<left>660</left>
+			<animation effect="slide" end="0,264" time="0" condition="!String.IsEmpty(Window.Property(gente))">Conditional</animation>
+			<top>66</top>
+			<width>800</width>
+			<height>74</height>
+			<aligny>center</aligny>
+			<font>nb_fila</font>
+			<label>$INFO[Window.Property(cuantos)]</label>
+			<visible>!String.IsEmpty(Window.Property(escrito))</visible>
+		</control>
+		<control type="textbox">
+			<left>660</left>
+			<top>170</top>
+			<width>1000</width>
+			<height>120</height>
+			<font>nb_texto</font>
+			<textcolor>FFB0B0B0</textcolor>
+			<label>Prueba con menos letras o con el título original. En «Más opciones» está la búsqueda completa de Nebula.</label>
+			<visible>!String.IsEmpty(Window.Property(nada))</visible>
+		</control>
+		<control type="panel" id="3100">
+			<left>650</left>
+			<top>140</top>
+			<width>1250</width>
+			<height>940</height>
+			<visible>String.IsEmpty(Window.Property(gente))</visible>
+			<onleft>3000</onleft>
+			<onright>noop</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<preloaditems>1</preloaditems>
+			<itemlayout width="248" height="356">
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>222</width>
+						<height>333</height>
+						<aspectratio>scale</aspectratio>
+						<texture diffuse="NebulaFlix/v5/mascara_poster.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Property(nbc)]</texture>
+					</control>
+					<control type="textbox">
+						<left>24</left>
+						<top>120</top>
+						<width>194</width>
+						<height>120</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tarjeta</font>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEmpty(ListItem.Property(nbc))</visible>
+					</control>
+			</itemlayout>
+			<focusedlayout width="248" height="356">
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>222</width>
+						<height>333</height>
+						<aspectratio>scale</aspectratio>
+						<texture diffuse="NebulaFlix/v5/mascara_poster.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Property(nbc)]</texture>
+					</control>
+					<control type="textbox">
+						<left>24</left>
+						<top>120</top>
+						<width>194</width>
+						<height>120</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tarjeta</font>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEmpty(ListItem.Property(nbc))</visible>
+					</control>
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<width>234</width>
+						<height>345</height>
+						<texture border="20">NebulaFlix/v5/foco_poster.png</texture>
+						<visible>Control.HasFocus(3100)</visible>
+					</control>
+			</focusedlayout>
+		</control>
+		<control type="panel" id="3101">
+			<left>650</left>
+			<top>404</top>
+			<width>1250</width>
+			<height>676</height>
+			<visible>!String.IsEmpty(Window.Property(gente))</visible>
+			<onleft>3000</onleft>
+			<onright>noop</onright>
+			<onup>3200</onup>
+			<ondown>noop</ondown>
+			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<preloaditems>1</preloaditems>
+			<itemlayout width="248" height="356">
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>222</width>
+						<height>333</height>
+						<aspectratio>scale</aspectratio>
+						<texture diffuse="NebulaFlix/v5/mascara_poster.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Property(nbc)]</texture>
+					</control>
+					<control type="textbox">
+						<left>24</left>
+						<top>120</top>
+						<width>194</width>
+						<height>120</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tarjeta</font>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEmpty(ListItem.Property(nbc))</visible>
+					</control>
+			</itemlayout>
+			<focusedlayout width="248" height="356">
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>222</width>
+						<height>333</height>
+						<aspectratio>scale</aspectratio>
+						<texture diffuse="NebulaFlix/v5/mascara_poster.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Property(nbc)]</texture>
+					</control>
+					<control type="textbox">
+						<left>24</left>
+						<top>120</top>
+						<width>194</width>
+						<height>120</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>nb_tarjeta</font>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEmpty(ListItem.Property(nbc))</visible>
+					</control>
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<width>234</width>
+						<height>345</height>
+						<texture border="20">NebulaFlix/v5/foco_poster.png</texture>
+						<visible>Control.HasFocus(3101)</visible>
+					</control>
+			</focusedlayout>
+		</control>
+		<control type="label"><left>660</left><top>40</top><width>800</width><height>50</height><aligny>center</aligny><font>nb_fila</font><label>Personas</label><visible>!String.IsEmpty(Window.Property(gente))</visible></control>
+		<control type="list" id="3200">
+			<left>650</left><top>98</top><width>1270</width><height>210</height><orientation>horizontal</orientation>
+			<visible>!String.IsEmpty(Window.Property(gente))</visible>
+			<onleft>3000</onleft><onright>noop</onright><onup>noop</onup><ondown>3101</ondown><scrolltime>200</scrolltime>
+			<itemlayout width="210" height="210"><control type="image"><left>50</left><top>13</top><width>110</width><height>110</height><texture colordiffuse="FF3A3A40">NebulaFlix/v5/punto.png</texture></control>
+<control type="image"><left>78</left><top>36</top><width>54</width><height>64</height><texture colordiffuse="FF8C8C94">NebulaFlix/v5/i_persona.png</texture></control>
+<control type="image"><left>50</left><top>13</top><width>110</width><height>110</height><aspectratio aligny="top">scale</aspectratio><texture diffuse="NebulaFlix/v5/punto_mascara.png" background="true">$INFO[ListItem.Property(foto)]</texture><visible>!String.IsEmpty(ListItem.Property(foto))</visible></control>
+<control type="label"><left>5</left><top>132</top><width>200</width><height>34</height><align>center</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>5</left><top>164</top><width>200</width><height>30</height><align>center</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(cuantos)]</label></control>
+</itemlayout>
+			<focusedlayout width="210" height="210"><control type="image"><width>210</width><height>206</height><texture border="12" colordiffuse="FF2C2C30">NebulaFlix/v5/boton.png</texture><visible>Control.HasFocus(3200)</visible></control>
+<control type="image"><left>45</left><top>8</top><width>120</width><height>120</height><texture>NebulaFlix/v5/punto.png</texture><visible>Control.HasFocus(3200)</visible></control>
+<control type="image"><left>50</left><top>13</top><width>110</width><height>110</height><texture colordiffuse="FF3A3A40">NebulaFlix/v5/punto.png</texture></control>
+<control type="image"><left>78</left><top>36</top><width>54</width><height>64</height><texture colordiffuse="FF8C8C94">NebulaFlix/v5/i_persona.png</texture></control>
+<control type="image"><left>50</left><top>13</top><width>110</width><height>110</height><aspectratio aligny="top">scale</aspectratio><texture diffuse="NebulaFlix/v5/punto_mascara.png" background="true">$INFO[ListItem.Property(foto)]</texture><visible>!String.IsEmpty(ListItem.Property(foto))</visible></control>
+<control type="label"><left>5</left><top>132</top><width>200</width><height>34</height><align>center</align><aligny>center</aligny><font>nb_menor</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+<control type="label"><left>5</left><top>164</top><width>200</width><height>30</height><align>center</align><aligny>center</aligny><font>nb_pastilla</font><textcolor>FF9A9AA2</textcolor><label>$INFO[ListItem.Property(cuantos)]</label></control>
+</focusedlayout>
+		</control>
+	</controls>
+</window>
