@@ -2,7 +2,7 @@
 
 Para quien siga con el proyecto, sea una persona o una IA, sin saber nada de él. Qué es, cómo funciona por dentro, por qué está hecho así, cómo se prueba, cómo se publica y qué queda. Lo que ve quien usa la skin está en [README.md](README.md); lo que trajo cada versión, en [CAMBIOS.md](CAMBIOS.md).
 
-Versión descrita: skin 6.1.4, Filas 5.1.4, repositorio 1.0.0.
+Versión descrita: skin 6.1.5, Filas 5.1.5, repositorio 1.0.0.
 
 **Índice:** [1. Reglas](#1-reglas-del-proyecto) · [2. Qué es](#2-qué-es-y-de-qué-piezas-consta) · [3. Carpetas](#3-carpetas) · [4. Empezar](#4-empezar-en-cinco-minutos) · [5. Las filas](#5-cómo-funcionan-las-filas) · [6. La skin](#6-la-skin) · [7. Filas, módulo a módulo](#7-nebulaflix--filas-módulo-a-módulo) · [8. Reproducir y seguir](#8-reproducir-y-seguir-donde-se-dejó) · [9. Nebula](#9-lo-que-se-usa-de-nebula) · [10. TMDB, MDBList e IMDb](#10-tmdb-helper-mdblist-e-imdb) · [11. Instalación y actualización](#11-instalación-y-actualización-automática) · [12. Publicar](#12-publicar-una-versión) · [13. Pruebas](#13-pruebas) · [14. Trampas](#14-trampas-ya-pagadas) · [15. Pendiente](#15-qué-queda) · [16. Historia](#16-historia)
 
@@ -63,7 +63,7 @@ fuente/
 
 ```bash
 python fuente/revisar.py                          # «Todo bien.»
-python fuente/publicar.py --privado ~/salida      # hace ~/salida/NebulaFlix-6.1.4.zip, para instalarlo a mano
+python fuente/publicar.py --privado ~/salida      # hace ~/salida/NebulaFlix-6.1.5.zip, para instalarlo a mano
 ```
 
 - **Cambiar un texto o una posición:** el XML está en `fuente/skin.nebulaflix/xml/`. Con Kodi abierto, la orden `ReloadSkin()` lo relee.
@@ -136,6 +136,8 @@ Los `.m3u8` llevan los datos en líneas `#KODIPROP`. Kodi las convierte en propi
 | `nbApagar`, `nbApagarTexto`, `nbApagarDe` | Temporizador |
 | `nbVentana` | Hay una ventana propia abierta (guarda la hora) |
 
+**La página de «Más».** Se abre en la ventana de Vídeos con `?nb=…&mas=1` y se ve con `View_509_Mosaico.xml`: arriba, los datos del título seleccionado (las mismas propiedades `nb…` que las filas); debajo, el mosaico. Los títulos los da Nebula de 50 en 50 y `paginas.py` añade las tarjetas. Ningún enlace de la skin ni de Filas debe llevar a una lista de Nebula (`plugin.video.nebula/?action=list…`): hay que pasarla por `paginas.propia()`. Los menús de Nebula van por `?nb=menu&de=movies` y se ven como siempre. Estas páginas no se renuevan en segundo plano.
+
 ## 6. La skin
 
 **Archivos propios.** Casi todo lo del diseño está en `xml/Includes_V5.xml` (título destacado, cabeceras, tarjetas, pantalla de series 508, reproductor). Las direcciones de las filas están en `xml/Includes_Nebula.xml` (`nbPath…`), y las ventanas en `xml/script-nebulaflix-*.xml`. Las piezas repetidas son `include` con el prefijo `V5_`.
@@ -167,6 +169,7 @@ Los `.m3u8` llevan los datos en líneas `#KODIPROP`. Kodi las convierte en propi
 | `versiones.py` | La ventana de versiones |
 | `apagado.py` | Temporizador de apagado |
 | `ficha.py`, `buscar.py`, `filtros.py`, `calendario.py` | Las ventanas. `ventana.py` es lo común a filtros y calendario |
+| `paginas.py` | La página de «Más» y los menús de Nebula: convierte sus direcciones en las nuestras, tarjetas de paginación, orden y letra |
 | `gustos.py` | «No me interesa» y el ✓ de Mi lista |
 | `adornos.py`, `audio.py` | Textos ya redactados; ATMOS e idioma |
 | `notas.py` | IMDb y Rotten Tomatoes |
@@ -284,6 +287,7 @@ python3 reanudar.py 1 2 3 4      # sin números, los ocho casos
 | `calendario_y_caras.py` | La serie pedida, seleccionada; mirar las capturas |
 | `casos_raros.py` | Ningún fallo nuestro al final |
 | `atras.py 60` | «fuera de sitio 0» |
+| `paginas.py` | «0 sin» en todas, el rubro correcto y «enlaces a listas de Nebula: 0» |
 | `ficheros_rotos.py` | Todo «bien» |
 | `catalogo_ocupado.py` | «ocupado»: el aviso, y la persona si la hay; «libre»: sin aviso y con títulos |
 | `con_nebula_actualizando.py` | Alrededor de 1 segundo por serie |
@@ -308,6 +312,8 @@ Repetir lo importante en las dos versiones de Kodi. En el registro, los errores 
 - **Suspender el aparato:** al despertar han pasado horas de golpe. Todo lo que dependa de la hora tiene que contar con eso.
 - **Un fichero sqlite puede quedar dañado tras un apagón** y no se arregla solo: al arrancar, `notas.quitar_si_esta_roto()` comprueba `notas.sqlite` y `personas.sqlite` y quita el que esté mal para que se rehaga. Lo comprueba `ficheros_rotos.py`.
 - **GitHub guarda también los «404».** Si alguien pide un archivo antes de que exista, `raw.githubusercontent.com` puede seguir diciendo que no existe durante horas, solo en algunas zonas y solo en la versión comprimida (la que pide Kodi). No hay que pedir direcciones de algo que aún no se ha publicado. `refs/heads/main` en vez de `main` es otra dirección para lo mismo y sirve para comprobar.
+- **La lista A-Z de Nebula (0.1.5) no acaba nunca con el catálogo entero:** sqlite elige un plan que recorre todos los enlaces por cada título, y Kodi se queda ocupado. Por eso `paginas.a_z()` la hace leyendo el catálogo.
+- **`Container.Update(…,replace)` borra el camino de vuelta:** Atrás acaba en la raíz de Vídeos. Se usa sin `replace`.
 - **`System.AddonVersion` se queda con el número antiguo** si el complemento se actualiza con Kodi abierto: la versión de Filas que se enseña es `NebulaFlix.Codigo`, la del servicio en marcha.
 - **No apuntar un fallo de red como «no hay».** Pasó con los logotipos: dos meses sin volver a mirar.
 - **Al salir de una lista mientras se está cargando**, Kodi cancela la petición y puede acabar en la raíz de Vídeos. Lo que se recarga solo se deja preparado antes y espera a que nadie toque el mando.
@@ -321,7 +327,7 @@ Repetir lo importante en las dos versiones de Kodi. En el registro, los errores 
 - Reanudar tras un apagón en Kodi 22 (en Kodi 21 sí).
 - Audio, HDR y cambio de frecuencia: la jaula no tiene.
 
-**Para la próxima versión (6.1.5)**
+**Para la próxima versión (6.1.6)**
 
 Las peticiones se van acumulando aquí durante unos días. No se programa ni se publica hasta que el dueño del proyecto lo autorice.
 
@@ -348,6 +354,6 @@ Las peticiones se van acumulando aquí durante unos días. No se programa ni se 
 - **5.2:** textos apoyados abajo, «Quedan N capítulos», «¿Seguís ahí?», salvapantallas OLED.
 - **5.3:** seguir donde se dejó, reconexión, botón «Siguiente episodio», una sola fila viva (de 18 procesos a 3).
 - **6.0:** filtros, personas, calendario, «No me interesa», etiquetas de audio, versiones, temporizador, logotipos, actualización automática.
-- **6.1:** fecha de estreno completa, búsqueda y filtros que no se paran, reparación de ficheros dañados, TMDB Helper 5, ventana de versiones única, filtro en el menú y auditoría completa en Kodi 21 y 22.
+- **6.1:** página de «Más» en mosaico, fecha de estreno completa, búsqueda y filtros que no se paran, reparación de ficheros dañados, TMDB Helper 5, ventana de versiones única, filtro en el menú y auditoría completa en Kodi 21 y 22.
 
 El detalle, en [CAMBIOS.md](CAMBIOS.md).

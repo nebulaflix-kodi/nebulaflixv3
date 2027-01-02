@@ -25,6 +25,7 @@
 	<include file="View_505_NebulaFlixSeasons.xml" />
 	<include file="View_507_NebulaFlixSeasons2.xml" />
 	<include file="View_506_NebulaFlixEpisodes.xml" />
+	<include file="View_509_Mosaico.xml" />
 	<include file="Variables.xml" />
 	<include file="Includes_Nebula.xml"/>
 	<include file="script-skinshortcuts-includes.xml" />
@@ -65,7 +66,7 @@
 	<expression name="WidgetNebulaEnMenu">String.Contains(Container(9000).ListItem.Property(widgetPath),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.1),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.2),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.3),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.4),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.5),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.6),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.7),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.8),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.9),nebula) | String.Contains(Container(9000).ListItem.Property(widgetPath.10),nebula)</expression>
 
 	<!-- vista forzada-->
-	<expression name="Vista50">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista50">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),Lista)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),Lista)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Lista)    |
@@ -73,19 +74,19 @@
 			[Container.Content(files) | Container.Content() | Container.Content(videos) | Container.Content(sets)]    + String.IsEqual(Skin.String(VistaNebula),Lista)     |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Lista)   ]
 		 | !$EXP[IsNebulaVistas] + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist)]]</expression>
-	<expression name="Vista51">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas]+
+	<expression name="Vista51">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas]+
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),Poster)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),Poster)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Poster)    |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Poster)   ]
 			 | !$EXP[IsNebulaVistas]+ [Container.Content(movies) | Container.Content(seasons) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(games)]]</expression>
-	<expression name="Vista52">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista52">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),IconWall)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),IconWall)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),IconWall)    |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),IconWall)   ]
 			 | !$EXP[IsNebulaVistas] + [Container.Content() | Container.Content(files) | Container.Content(tags) | Container.Content(years) | Container.Content(roles) | Container.Content(sources) | Container.Content(genres) | Container.Content(countries) | Container.Content(studios) | Container.Content(playlists) | Container.Content(favourites) | Container.Content(unknown)]]</expression>
-	<expression name="Vista53">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas]+
+	<expression name="Vista53">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas]+
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),Mayusc)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),Mayusc)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Mayusc)    |
@@ -93,13 +94,13 @@
 			[Container.Content(files) | Container.Content() | Container.Content(videos) | Container.Content(sets)]    + [String.IsEqual(Skin.String(VistaNebula),Mayusc)  | String.IsEmpty(Skin.String(VistaNebula))     ]  |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Mayusc)   ]
 			 | !$EXP[IsNebulaVistas] + [Container.Content(albums) | Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content() | Container.Content(files) | Container.Content(tags) | Container.Content(years) | Container.Content(roles) | Container.Content(sources) | Container.Content(genres) | Container.Content(countries) | Container.Content(studios) | Container.Content(playlists) | Container.Content(favourites) | Container.Content(unknown)]]</expression>
-	<expression name="Vista54">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista54">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),InfoWall)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),InfoWall)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),InfoWall)    |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),InfoWall)   ]
 			 | !$EXP[IsNebulaVistas] + [Container.Content(artists) | Container.Content(albums) | Container.Content(sets) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(images) | Container.Content(videos) | Container.Content(games)]]</expression>
-	<expression name="Vista55">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista55">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),Amplia)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),Amplia)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Amplia)    |
@@ -107,7 +108,7 @@
 			[Container.Content(files) | Container.Content() | Container.Content(videos) | Container.Content(sets)]   + String.IsEqual(Skin.String(VistaNebula),Amplia) 	|
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Amplia)   ]
 			| !$EXP[IsNebulaVistas] + [Container.Content(playlists) | Container.Content(favourites) | Container.Content() | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies) | Container.Content(musicvideos) | Container.Content(videos) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist)]]</expression>
-	<expression name="Vista500">!$EXP[Vista508] + [[$EXP[IsNebulaVistas] +
+	<expression name="Vista500">!$EXP[Vista508] + !$EXP[Vista509] + [[$EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),Muro)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),Muro)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Muro)    |
@@ -115,28 +116,28 @@
 			[Container.Content(files) | Container.Content() | Container.Content(videos) | Container.Content(sets)]    + String.IsEqual(Skin.String(VistaNebula),Muro)     |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Muro)   ]
 			| !$EXP[IsNebulaVistas] + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(artists) | Container.Content(albums) | Container.Content(musicvideos) | Container.Content(addons) | Container.Content(images) | Container.Content(videos) | Container.Content(games) | Container.Content(favourites)]]</expression>
-	<expression name="Vista501">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista501">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),Banner)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),Banner)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Banner)    |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Banner)   ]
 			| !$EXP[IsNebulaVistas] + Container.Content(tvshows)]</expression>
-	<expression name="Vista502">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista502">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + String.IsEqual(Skin.String(VistaPeliculas),FanArt)    |
 			Container.Content(tvshows)  + String.IsEqual(Skin.String(VistaSeries),FanArt)       |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),FanArt)    |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),FanArt)   ]
 			| !$EXP[IsNebulaVistas] + Container.Content(tvshows)]</expression>
-	<expression name="Vista504">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista504">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(movies)   + [String.IsEqual(Skin.String(VistaPeliculas),Flix) |  String.IsEmpty(Skin.String(VistaPeliculas)) ]  |
 			Container.Content(tvshows)  + [String.IsEqual(Skin.String(VistaSeries),Flix)    |  String.IsEmpty(Skin.String(VistaSeries))    ]  |
 			Container.Content(episodes) + String.IsEqual(Skin.String(VistaEpisodios),Flix)    |
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),Flix)   ]]</expression>
-	<expression name="Vista505">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista505">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(seasons)  + [String.IsEqual(Skin.String(VistaTemporadas),FlixSeasons) | String.IsEmpty(Skin.String(VistaTemporadas))]  ]]</expression>
-	<expression name="Vista506">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista506">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(episodes)  + [String.IsEqual(Skin.String(VistaEpisodios),FlixEpisodes) | String.IsEmpty(Skin.String(VistaEpisodios))]   ]]</expression>
-	<expression name="Vista507">!$EXP[Vista508] + [[ $EXP[IsNebulaVistas] +
+	<expression name="Vista507">!$EXP[Vista508] + !$EXP[Vista509] + [[ $EXP[IsNebulaVistas] +
 			Container.Content(seasons)  + String.IsEqual(Skin.String(VistaTemporadas),FlixSeasons2)  ]]</expression>
 
 	<include name="CommonScrollbars">

@@ -324,6 +324,12 @@ def warm(should_stop, max_items=200):
             continue
         if now - data.get("time", 0) < ttl * 0.8 and data.get("time", 0) >= cat:
             continue
+        if "offset=" in path:  # una página de «Más»: se pide cuando se abre, no se renueva por si acaso
+            try:
+                os.remove(full)
+            except OSError:
+                pass
+            continue
         files = fetch(path, data.get("props"), retries=0)
         if files:
             data.update(time=time.time(), files=files)

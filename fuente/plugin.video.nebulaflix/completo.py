@@ -182,7 +182,7 @@ def context_menu(p, mediatype, tmdb=""):
     if mediatype in ("tvshow", "episode"):
         items.append(("Ir a la serie", f"ActivateWindow(Videos,{SELF}?{urlencode({'nb': 'show', 'title_id': tid})},return)"))
     else:
-        items.append(("Más como esta", f"ActivateWindow(Videos,{NEBULA}?{urlencode({'action': 'similar', 'title_id': tid})},return)"))
+        items.append(("Más como esta", f"ActivateWindow(Videos,{SELF}?{urlencode({'nb': 'similar', 'title_id': tid, 'mas': '1'})},return)"))
     if tmdb and mediatype in ("movie", "tvshow"):
         kind = "movie" if mediatype == "movie" else "tv"
         if hay("System.AddonIsEnabled(script.embuary.info)"):
@@ -257,8 +257,8 @@ def collect(files, only=None, folders=False):
             info = {"title": f.get("label") or ""}
             if f.get("plot"):
                 info["plot"] = f["plot"]
-            out.append(({"u": f["file"], "d": True, "l": f.get("label") or "", "l2": f.get("label2") or "",
-                         "a": dict(f.get("art") or {}), "i": info, "p": {}, "c": [], "m": "set"}, p))
+            out.append(({"u": f"{SELF}?{urlencode({'nb': 'list', **{k: v for k, v in p.items() if k != 'action'}, 'mas': '1'})}", "d": True, "l": f.get("label") or "", "l2": f.get("label2") or "",
+                         "a": dict(f.get("art") or {}), "i": info, "p": {"nbp": adornos.ETIQUETA.sub("", info.get("plot", "")).replace("\n\n", " · "), "nbro": "1"}, "c": [], "m": "set"}, p))
             continue
         if p.get("action") not in TITLE_ACTIONS:
             continue
@@ -307,8 +307,8 @@ def estrenos(media, category, want, genre=None, quality=None):
     path = xbmcvfs.translatePath(CATALOG)
     if not xbmcvfs.exists(path):
         return []
-    q = ("SELECT id, title, original_title, year, release_date, category, genres, overview, poster, backdrop,"
-         " rating, duration_sec, tmdb_id, imdb_id FROM rb_titles WHERE media_type = ? AND links > 0 AND release_date != ''"
+    q = (f"SELECT {COLUMNAS}"
+         " FROM rb_titles WHERE media_type = ? AND links > 0 AND release_date != ''"
          " AND release_date <= date('now')")
     args = [media]
     if category:
@@ -327,6 +327,46 @@ def estrenos(media, category, want, genre=None, quality=None):
         found = con.execute(q, args).fetchall()
     finally:
         con.close()
+    return del_catalogo(found, media)
+
+
+COLUMNAS = ("id, title, original_title, year, release_date, category, genres, overview, poster, backdrop,"
+            " rating, duration_sec, tmdb_id, imdb_id")
+PUESTOS = {"4k": 5, "2160p": 5, "1080p": 4, "hd": 3, "720p": 3, "sd": 2, "480p": 2}
+
+
+def _tecnica(ids, serie):
+    """{id: «4K DV» o «12 episodios»}: lo que Nebula escribe delante de la sinopsis."""
+    donde = ",".join("?" * len(ids))
+    if serie:
+        return {t: f"{n} episodio{'s' if n != 1 else ''}" for t, n in _leer(
+            CATALOG, f"SELECT title_id, COUNT(DISTINCT season * 100000 + episode) FROM rb_episode_links WHERE title_id IN ({donde}) GROUP BY title_id", ids)}
+    mejor = {}
+    for tid, calidad, hdr, cruda, medios in _leer(CATALOG, f"SELECT title_id, quality, hdr, raw_quality, mediainfo FROM rb_movie_links WHERE title_id IN ({donde})", ids):
+        puesto = (PUESTOS.get(str(calidad or "").lower(), 0), bool(hdr))
+        if puesto[0] and puesto > mejor.get(tid, ((0,),))[0]:
+            tipo = ""
+            if hdr:
+                try:
+                    tipo = str((json.loads(medios or "{}").get("video") or {}).get("hdr") or "").strip()
+                except (ValueError, AttributeError):
+                    pass
+                cruda = str(cruda or "").upper()
+                tipo = tipo or ("DV" if "DV" in cruda or "DOLBY" in cruda else "HDR10+" if "HDR10+" in cruda else "HDR")
+            mejor[tid] = (puesto, f"{str(calidad).replace('2160p', '4K')} {tipo}".strip())
+    return {t: v[1] for t, v in mejor.items()}
+
+
+def _progreso(ids):
+    """{id: (vista, posición, total)} de las películas."""
+    return {t: (w, p or 0, d or 0) for t, w, p, d in _leer(
+        USUARIO, f"SELECT title_id, watched, position, total FROM progress WHERE media_type = 'movie' AND title_id IN ({','.join('?' * len(ids))})", ids)}
+
+
+def del_catalogo(found, media):
+    """Títulos leídos del catálogo (COLUMNAS), tal como los daría Nebula."""
+    ids = [f[0] for f in found]
+    tecnica, progreso = (_tecnica(ids, media != "movie"), _progreso(ids) if media == "movie" else {}) if ids else ({}, {})
     rows = []
     for (tid, title, orig, year, rel, cat, genres, plot, poster, backdrop, rating, dur, tmdb, imdb) in found:
         series = media != "movie"
@@ -343,6 +383,14 @@ def estrenos(media, category, want, genre=None, quality=None):
                 info[key] = v
         if year:
             info["year"] = int(year)
+        if tecnica.get(tid):
+            info["plot"] = f"[COLOR FFB79CFF][B]{tecnica[tid]}[/B][/COLOR]\n\n{plot or ''}"
+        vista, pos, largo = progreso.get(tid, (0, 0, 0))
+        if vista:
+            info["playcount"] = 1
+        elif pos > 0 and (largo or dur):
+            info["resume"] = (float(pos), float(largo or dur))
+            props["ResumeTime"], props["TotalTime"] = str(int(pos)), str(int(largo or dur))
         if rating:
             info["rating"] = (float(rating),)
         if dur:
@@ -748,7 +796,9 @@ def shuffled(params, want):
 def more_url(nb, params, shown):
     """Adónde lleva «Más…»: a lo que viene después de lo que ya se ve en la fila (o a otra tanda, si es al azar)."""
     if nb == "list":  # Nebula pagina sus listas: se abre a partir del siguiente título
-        return nebula_url("list", dict(params, offset=str(shown)))
+        q = {k: v for k, v in params.items() if k not in ("limit", "reload", "refresh", "mas", "skip")}
+        q.update(offset=str(shown), mas="1")
+        return f"{SELF}?{urlencode(q)}"
     if nb in ("estrenos", "continue", "mylist"):  # estas no las pagina Nebula: lo hace NebulaFlix
         q = {k: v for k, v in params.items() if k not in ("limit", "reload", "refresh", "mas", "skip")}
         q.update(skip=str(shown), mas="1", limit="300" if nb == "estrenos" else "0")
@@ -758,9 +808,10 @@ def more_url(nb, params, shown):
         q.update(mas="1", limit="60")
         return f"{SELF}?{urlencode(q)}"
     if nb == "random":
-        return nebula_url("random", params)
+        q = {k: v for k, v in params.items() if k not in ("limit", "reload", "refresh", "mas", "skip")}
+        return f"{SELF}?{urlencode({**q, 'mas': '1'})}"
     if nb == "facet":
-        return nebula_url(nb, params)
+        return f"{SELF}?{urlencode({'nb': nb, **{k: params[k] for k in ('media', 'field') if params.get(k)}, 'folders': '1', 'mas': '1'})}"
     return None
 
 
@@ -891,6 +942,13 @@ def main():
         return xbmcplugin.setResolvedUrl(int(sys.argv[1]), bool(url), xbmcgui.ListItem(path=url or "", offscreen=True))
     if params.get("do") == "diseno":
         return cambiar_diseno()
+    if params.get("do") in ("ordenar", "letra", "teclado"):
+        import paginas
+        return getattr(paginas, params["do"])(params)
+    if params.get("do") == "otra":
+        return xbmc.executebuiltin("Container.Refresh")
+    if params.get("do") == "nada":
+        return None
     if params.get("do") == "ver":
         return ver(params.get("title_id", ""))
     if params.get("do") == "poner":
@@ -919,7 +977,12 @@ def main():
         if real != sys.argv[2]:
             params = dict(parse_qsl(real.lstrip("?")))
         contenido, titulos, pantalla = guardar(real.lstrip("?"), params)
+        if params.get("mas"):
+            import paginas
+            xbmcplugin.setPluginCategory(handle, paginas.RUBRO[0])
         rapidas.entregar(handle, contenido, titulos, pantalla)
+        if params.get("mas"):
+            paginas.enfocar(sys.argv[0] + sys.argv[2], paginas.PRIMERO[0])
         if sys.argv[2].startswith("?nb=show"):
             xbmcgui.Window(10000).setProperty(rapidas.SERIE, sys.argv[2].lstrip("?"))
     except Exception:  # noqa: BLE001 - una fila rota nunca debe colgar la portada
@@ -956,7 +1019,10 @@ def fila(params):
     limit = int(params["limit"]) if params.get("limit", "").isdigit() else 0
     skip = int(params["skip"]) if params.get("skip", "").isdigit() else 0
     nb = params.get("nb", "")
-    cats = None
+    cats, archivos = None, []
+    if nb == "menu":
+        import paginas
+        return paginas.menu(params)
     if nb == "spotlight":
         rows, cats = spotlight()
     elif nb == "estrenos":  # uno de más para saber si hace falta «Más…»
@@ -975,10 +1041,15 @@ def fila(params):
         tid = params.get("title_id")
         rows = collect(get_directory(nebula_url("similar", {"title_id": tid}))) if tid else []
         rows = [r for r in rows if r[1].get("title_id") != tid]
+    elif nb == "list" and params.get("mas") and (params.get("sort") or "title") == "title" and not params.get("collection"):
+        import paginas
+        rows, params["_total"] = paginas.a_z(params)
     else:
-        rows = collect(get_directory(nebula_url(nb, params)), params.get("only") or None, params.get("folders") == "1")
+        camino = nebula_url(nb, params)
+        archivos = cache.fetch(camino) or [] if nb == "random" and params.get("mas") else get_directory(camino)  # otra tanda es otra
+        rows = collect(archivos, params.get("only") or None, params.get("folders") == "1")
     fuera = 0
-    if nb not in SERIES and nb not in ("continue", "mylist"):  # lo que se ha marcado como «No me interesa»
+    if nb not in SERIES and nb not in ("continue", "mylist", "search"):  # lo que se ha marcado como «No me interesa»
         no = gustos.ocultos()
         if no:
             antes = len(rows)
@@ -1009,6 +1080,9 @@ def fila(params):
             ctx = context_menu(p, t["m"], t["p"].get("NebulaFlix.tmdb", ""))
             if nb in SERIES:  # ya estamos dentro de la serie
                 ctx = [c for c in ctx if c[0] != "Ir a la serie"]
+            if params.get("mas"):
+                import paginas
+                ctx += paginas.mas_acciones(p, t)
             t["c"] = ctx + t["c"]
             if nb == "episodes" or t["m"] == "episode" and nb in SERIES:
                 adornar_capitulo(t)
@@ -1043,6 +1117,9 @@ def fila(params):
             if justo:
                 titulos.pop()
             titulos.append(more)
+    if params.get("mas"):
+        import paginas
+        titulos = paginas.montar(nb, params, archivos, titulos)
     if kinds == {"movie"}:
         content = "movies"
     elif kinds == {"tvshow"}:

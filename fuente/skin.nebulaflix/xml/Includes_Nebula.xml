@@ -794,49 +794,49 @@
         <value>plugin://plugin.video.nebulaflix/?nb=estrenos&amp;media=movie&amp;category=Pel%C3%ADcula&amp;genre=Romance&amp;limit=$VAR[VARnumItemsWidgets]&amp;refresh=$INFO[Window(home).Property(NebulaFlix.Catalogo)]</value>
     </variable>
     <variable name="nbPeliculas">
-        <value>plugin://plugin.video.nebula/?action=movies</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=menu&amp;de=movies</value>
     </variable>
     <variable name="nbSeries">
-        <value>plugin://plugin.video.nebula/?action=series</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=menu&amp;de=series</value>
     </variable>
     <variable name="nbDibujos">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;mas=1</value>
     </variable>
     <variable name="nbAnime">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=series&amp;sort=popular&amp;category=Anime</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;mas=1</value>
     </variable>
     <variable name="nbDocumentales">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Documental</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;mas=1</value>
     </variable>
     <variable name="nbMusica">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=M%C3%BAsica</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=M%C3%BAsica&amp;mas=1</value>
     </variable>
     <variable name="nbMiLista">
-        <value>plugin://plugin.video.nebula/?action=mylist</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=mylist&amp;mas=1</value>
     </variable>
     <variable name="nbTop10">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;mas=1</value>
     </variable>
     <variable name="nbInicio">
-        <value>plugin://plugin.video.nebula/?action=</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=menu&amp;de=</value>
     </variable>
     <variable name="nbEspeciales">
-        <value>plugin://plugin.video.nebula/?action=facet&amp;media=movie&amp;field=collection</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=facet&amp;media=movie&amp;field=collection&amp;folders=1&amp;mas=1</value>
     </variable>
     <variable name="nbBuscar">
-        <value>plugin://plugin.video.nebula/?action=search_menu</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=menu&amp;de=search_menu</value>
     </variable>
     <variable name="nbCuatrok">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=recent&amp;quality=4k</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;quality=4k&amp;mas=1</value>
     </variable>
     <variable name="nbEstrenos">
-        <value>plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula&amp;mas=1</value>
     </variable>
     <variable name="nbSorprendeme">
-        <value>plugin://plugin.video.nebula/?action=random&amp;media=movie</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=random&amp;media=movie&amp;mas=1</value>
     </variable>
     <variable name="nbDescubre">
-        <value>plugin://plugin.video.nebula/?action=random&amp;media=series</value>
+        <value>plugin://plugin.video.nebulaflix/?nb=random&amp;media=series&amp;mas=1</value>
     </variable>
     <!-- Idioma del audio (lo rellena Nebula con la información del mejor enlace) -->
 	<!-- Complementos: cada lista se carga solo al ponerse encima de su categoría -->

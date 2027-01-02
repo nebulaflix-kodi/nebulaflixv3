@@ -111,9 +111,9 @@
 			<property name="widgetPath.16">$VAR[nbPathAzarJoyas]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=menu&amp;de=</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">inicio</property>
 			<property name="group">mainmenu</property>
@@ -230,9 +230,9 @@
 			<property name="widgetPath.16">$VAR[nbPathEstrenosRomance]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula) + !Skin.HasSetting(OcultarWidgetEstrenos)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=year&amp;category=Pel%C3%ADcula&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">estrenos</property>
 			<property name="group">mainmenu</property>
@@ -349,9 +349,9 @@
 			<property name="widgetPath.16">$VAR[nbPathPeliculasMisterio]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=movies",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=movies",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=movies</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=movies",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=movies",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=menu&amp;de=movies</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">peliculas</property>
 			<property name="group">mainmenu</property>
@@ -468,9 +468,9 @@
 			<property name="widgetPath.16">$VAR[nbPathSeriesRealities]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=series",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=series",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=series</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=series",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=series",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=menu&amp;de=series</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">series</property>
 			<property name="group">mainmenu</property>
@@ -581,9 +581,9 @@
 			<property name="widgetPath.15">$VAR[nbPathSerieDibujosComedia]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Dibujo&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">dibujos</property>
 			<property name="group">mainmenu</property>
@@ -700,9 +700,9 @@
 			<property name="widgetPath.16">$VAR[nbPathAnimeTerror]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=series&amp;sort=popular&amp;category=Anime",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=series&amp;sort=popular&amp;category=Anime",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=list&amp;media=series&amp;sort=popular&amp;category=Anime</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=list&amp;media=series&amp;sort=popular&amp;category=Anime&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">anime</property>
 			<property name="group">mainmenu</property>
@@ -789,9 +789,9 @@
 			<property name="widgetPath.11">$VAR[nbPathDocumentalesBelicos]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Documental",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Documental",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=popular&amp;category=Documental</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=popular&amp;category=Documental&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">documentales</property>
 			<property name="group">mainmenu</property>
@@ -896,9 +896,9 @@
 			<property name="widgetPath.14">$VAR[nbPathK4Anime]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=recent&amp;quality=4k",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=recent&amp;quality=4k",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=list&amp;media=movie&amp;sort=recent&amp;quality=4k</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;quality=4k&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;quality=4k&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=list&amp;media=movie&amp;sort=recent&amp;quality=4k&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">4k</property>
 			<property name="group">mainmenu</property>
@@ -991,9 +991,9 @@
 			<property name="widgetPath.12">$VAR[nbPathAzar4K]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula) + !Skin.HasSetting(OcultarWidgetSorprendeme)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=random&amp;media=movie",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=random&amp;media=movie",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=random&amp;media=movie</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=random&amp;media=movie&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=random&amp;media=movie&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=random&amp;media=movie&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">sorprendeme</property>
 			<property name="group">mainmenu</property>
@@ -1014,9 +1014,9 @@
 			<property name="widgetTarget">videos</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=random&amp;media=series",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=random&amp;media=series",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=random&amp;media=series</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=random&amp;media=series&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=random&amp;media=series&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=random&amp;media=series&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">descubre</property>
 			<property name="group">mainmenu</property>
@@ -1067,9 +1067,9 @@
 			<property name="widgetPath.5">$VAR[nbPathMiListaSeries]</property>
 			<property name="LOCKED">True</property>
 			<visible>System.AddonIsEnabled(plugin.video.nebula) + !Skin.HasSetting(OcultarWidgetMiLista)</visible>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=mylist",return)</onclick>
-			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=mylist",return)</property>
-			<property name="list">plugin://plugin.video.nebula/?action=mylist</property>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=mylist&amp;mas=1",return)</onclick>
+			<property name="path">ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=mylist&amp;mas=1",return)</property>
+			<property name="list">plugin://plugin.video.nebulaflix/?nb=mylist&amp;mas=1</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">milista</property>
 			<property name="group">mainmenu</property>

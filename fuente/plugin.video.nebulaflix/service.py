@@ -412,7 +412,7 @@ def main():
                 continue
             last_tick = now
             home = xbmc.getCondVisibility("Window.IsActive(home)")
-            if not home and xbmc.getCondVisibility("Window.IsActive(videos) + String.Contains(Container.FolderPath,plugin.video.nebula/)"):
+            if not home and xbmc.getCondVisibility("Window.IsActive(videos) + [String.Contains(Container.FolderPath,plugin.video.nebula/) | String.Contains(Container.FolderPath,mas=1)]"):
                 was_away = True
             elif home and was_away:
                 was_away = False

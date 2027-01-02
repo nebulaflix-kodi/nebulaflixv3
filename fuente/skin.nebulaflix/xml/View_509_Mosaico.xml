@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- La página de «Más»: arriba, los datos del título seleccionado, como en el Inicio; debajo, todo el catálogo en mosaico -->
+	<expression name="Vista509">$EXP[V5] + String.StartsWith(Container.FolderPath,plugin://plugin.video.nebulaflix/) + !String.Contains(Container.FolderPath,nb=show) + !String.Contains(Container.FolderPath,nb=episodes) + !String.Contains(Container.FolderPath,nb=menu) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(videos) | Container.Content(sets) | Container.Content(episodes)]</expression>
+	<include name="View_509_Mosaico">
+		<control type="group">
+			<visible>Control.IsVisible(509)</visible>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="100">WindowClose</animation>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="FF000000">NebulaFlix/v5/blanco.png</texture>
+			</control>
+			<control type="image">
+				<left>860</left>
+				<width>1060</width>
+				<height>596</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>250</fadetime>
+				<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			</control>
+			<control type="image">
+				<left>860</left>
+				<width>700</width>
+				<height>596</height>
+				<texture>NebulaFlix/v5/velo_izq.png</texture>
+			</control>
+			<control type="image">
+				<left>860</left>
+				<top>230</top>
+				<width>1060</width>
+				<height>366</height>
+				<texture>NebulaFlix/v5/velo_abajo.png</texture>
+			</control>
+			<control type="group">
+				<left>130</left>
+				<include content="V5_Cambio"><param name="pasa" value="Container(509).Scrolling" /></include>
+				<control type="grouplist">
+					<top>22</top>
+					<width>1700</width>
+					<height>396</height>
+					<orientation>vertical</orientation>
+					<align>bottom</align>
+					<itemgap>12</itemgap>
+					<control type="textbox">
+						<width>1000</width>
+						<height max="210">auto</height>
+						<font>nb_titulo</font>
+						<label>$VAR[nbTituloPagina]</label>
+					</control>
+					<control type="label">
+						<width>900</width>
+						<height>38</height>
+						<aligny>center</aligny>
+						<font>nb_dato_fuerte</font>
+						<label>$INFO[ListItem.Property(nbd)]</label>
+						<visible>String.IsEqual(ListItem.Property(nbe),seguir)</visible>
+					</control>
+					<control type="textbox" id="5095">
+						<width>860</width>
+						<height max="160">auto</height>
+						<font>nb_texto</font>
+						<textcolor>FFDADADA</textcolor>
+						<label>$INFO[ListItem.Property(nbp)]</label>
+						<autoscroll delay="3000" time="2000" repeat="4000">!Skin.HasSetting(nbSinDesplazar)</autoscroll>
+						<visible>!String.IsEmpty(ListItem.Property(nbp))</visible>
+					</control>
+					<include content="V5_Datos">
+						<param name="de" value="ListItem" />
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(ListItem.Property(nbm))</visible>
+					<include content="V5_BordesTexto"><param name="texto" value="5095" /><param name="arriba" value="208" /><param name="abajo" value="334" /><param name="ancho" value="900" /></include>
+				</control>
+				<control type="group">
+					<visible>String.IsEmpty(ListItem.Property(nbm))</visible>
+					<include content="V5_BordesTexto"><param name="texto" value="5095" /><param name="arriba" value="258" /><param name="abajo" value="384" /><param name="ancho" value="900" /></include>
+				</control>
+			</control>
+			<control type="label">
+				<left>1180</left>
+				<top>30</top>
+				<width>690</width>
+				<height>36</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>nb_menor</font>
+				<textcolor>FFE0E0E0</textcolor>
+				<shadowcolor>C0000000</shadowcolor>
+				<label>$INFO[Container.PluginCategory]</label>
+			</control>
+		</control>
+		<control type="panel" id="509">
+			<left>120</left>
+			<top>436</top>
+			<width>1780</width>
+			<height>644</height>
+			<viewtype label="NebulaFlix Mosaico">icon</viewtype>
+			<visible>$EXP[Vista509]</visible>
+			<onleft>9000</onleft>
+			<onright>noop</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<scrolltime tween="cubic" easing="out">260</scrolltime>
+			<preloaditems>2</preloaditems>
+			<itemlayout width="220" height="322">
+				<include content="V5_Caratula"><param name="foco" value="false" /></include>
+			</itemlayout>
+			<focusedlayout width="220" height="322">
+				<include content="V5_Caratula"><param name="foco" value="Control.HasFocus(509)" /></include>
+			</focusedlayout>
+		</control>
+	</include>
+	<include name="V5_Caratula">
+		<definition>
+			<control type="image">
+				<left>9</left>
+				<top>9</top>
+				<width>202</width>
+				<height>303</height>
+				<aspectratio>scale</aspectratio>
+				<texture diffuse="NebulaFlix/v5/mascara_poster.png" background="true" fallback="NebulaFlix/v5/fila.png">$INFO[ListItem.Art(fila)]</texture>
+				<visible>!String.IsEmpty(ListItem.Art(fila))</visible>
+			</control>
+			<control type="image">
+				<left>9</left>
+				<top>9</top>
+				<width>202</width>
+				<height>303</height>
+				<texture border="16" colordiffuse="26FFFFFF">NebulaFlix/v5/fila.png</texture>
+				<visible>String.IsEmpty(ListItem.Art(fila)) + String.IsEmpty(ListItem.Property(nbro))</visible>
+			</control>
+			<control type="textbox">
+				<left>19</left>
+				<top>70</top>
+				<width>182</width>
+				<height>180</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>nb_tarjeta</font>
+				<label>$VAR[nbTarjeta]</label>
+				<visible>String.IsEmpty(ListItem.Art(fila)) + String.IsEmpty(ListItem.Property(nbro))</visible>
+			</control>
+			<control type="group">
+				<description>un género, una década o una saga: la carátula de uno de sus títulos y el nombre encima</description>
+				<visible>!String.IsEmpty(ListItem.Property(nbro))</visible>
+				<control type="image">
+					<left>9</left>
+					<top>9</top>
+					<width>202</width>
+					<height>303</height>
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="NebulaFlix/v5/mascara_poster.png" background="true" fallback="NebulaFlix/v5/fila.png" colordiffuse="FF707070">$INFO[ListItem.Art(poster)]</texture>
+				</control>
+				<control type="textbox">
+					<left>19</left>
+					<top>70</top>
+					<width>182</width>
+					<height>180</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>nb_tarjeta</font>
+					<shadowcolor>C0000000</shadowcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(ListItem.Property(nbh))</visible>
+				<control type="image">
+					<left>17</left>
+					<top>270</top>
+					<width>186</width>
+					<height>32</height>
+					<texture border="8" colordiffuse="FFE50914">NebulaFlix/v5/nota.png</texture>
+				</control>
+				<control type="label">
+					<left>17</left>
+					<top>270</top>
+					<width>186</width>
+					<height>32</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>nb_menor</font>
+					<label>Nuevos episodios</label>
+				</control>
+			</control>
+			<control type="group">
+				<left>166</left>
+				<top>18</top>
+				<visible>Integer.IsGreater(ListItem.PlayCount,0) + !String.IsEqual(ListItem.Property(nbe),seguir)</visible>
+				<control type="image">
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="E0101010">NebulaFlix/v5/punto.png</texture>
+				</control>
+				<control type="image">
+					<left>8</left>
+					<top>8</top>
+					<width>20</width>
+					<height>20</height>
+					<texture>NebulaFlix/v5/i_ok.png</texture>
+				</control>
+			</control>
+			<control type="progress">
+				<left>25</left>
+				<top>296</top>
+				<width>170</width>
+				<height>6</height>
+				<reveal>true</reveal>
+				<texturebg border="3" colordiffuse="90FFFFFF">NebulaFlix/v5/barra.png</texturebg>
+				<midtexture border="3" colordiffuse="FFE50914">NebulaFlix/v5/barra.png</midtexture>
+				<info>ListItem.PercentPlayed</info>
+				<visible>ListItem.IsResumable</visible>
+			</control>
+			<control type="image">
+				<left>3</left>
+				<top>3</top>
+				<width>214</width>
+				<height>315</height>
+				<texture border="20">NebulaFlix/v5/foco_poster.png</texture>
+				<visible>$PARAM[foco]</visible>
+			</control>
+		</definition>
+	</include>
+	<variable name="nbTituloPagina">
+		<value condition="ListItem.IsParentFolder">Volver</value>
+		<value>$VAR[nbTitulo]</value>
+	</variable>
+	<variable name="nbTarjeta">
+		<value condition="ListItem.IsParentFolder">Volver</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(nbd),[CR][COLOR FFA8A8A8],[/COLOR]]</value>
+	</variable>
+</includes>

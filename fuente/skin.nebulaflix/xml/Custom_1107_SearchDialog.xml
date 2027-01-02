@@ -20,12 +20,12 @@
 					<item>
 						<label>Buscar películas en Nebula</label>
 						<onclick>Dialog.Close(all)</onclick>
-						<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=search_menu&amp;media=movie",return)</onclick>
+						<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=search_menu&amp;media=movie",return)</onclick>
 					</item>
 					<item>
 						<label>Buscar series en Nebula</label>
 						<onclick>Dialog.Close(all)</onclick>
-						<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebula/?action=search_menu&amp;media=series",return)</onclick>
+						<onclick>ActivateWindow(Videos,"plugin://plugin.video.nebulaflix/?nb=menu&amp;de=search_menu&amp;media=series",return)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[31113]</label>

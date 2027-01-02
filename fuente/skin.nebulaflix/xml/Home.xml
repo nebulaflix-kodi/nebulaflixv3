@@ -6,7 +6,7 @@
 	<!-- primero se pintan las copias; un segundo después, la sección abierta se pide a Nebula -->
 	<onload>AlarmClock(nbListo,SetProperty(nbListo,1,home),00:01,silent)</onload>
 	<onload condition="!Skin.HasSetting(NebulaFlixFilasRapidas)">SetProperty(nbListo,1,home)</onload>
-	<onload condition="!System.AddonIsEnabled(plugin.video.nebulaflix) | !System.AddonIsEnabled(repository.nebulaflix) | !String.IsEqual(System.AddonVersion(plugin.video.nebulaflix),5.1.4)">RunScript(special://skin/scripts/filas.py)</onload>
+	<onload condition="!System.AddonIsEnabled(plugin.video.nebulaflix) | !System.AddonIsEnabled(repository.nebulaflix) | !String.IsEqual(System.AddonVersion(plugin.video.nebulaflix),5.1.5)">RunScript(special://skin/scripts/filas.py)</onload>
 	<onload condition="!Skin.HasSetting(NebulaFlixIdiomaConfigurado)">RunScript(special://skin/scripts/idioma.py)</onload>
 	<onload condition="System.HasAddon(script.skinshortcuts)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=9000&amp;group=mainmenu)</onload>
 	<onload condition="String.IsEqual(Window(home).Property(startup),si) | !String.IsEqual(Window(home).Property(fullscreenPlay),si)">SetFocus(25000)</onload>

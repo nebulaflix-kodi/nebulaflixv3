@@ -2,7 +2,7 @@
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
-	<views>50,508,504,505,51,52,53,54,55,500,501,502,507,506</views>
+	<views>50,508,509,504,505,51,52,53,54,55,500,501,502,507,506</views>
 	<menucontrol>9000</menucontrol>
 	<controls>
 	<include condition="!Control.IsVisible(504) | !Control.IsVisible(505)">DefaultBackground</include>
@@ -19,6 +19,7 @@
 			<include>View_502_FanArt</include>
 			<include>View_504_NebulaFlix</include>
 			<include>View_508_Serie</include>
+			<include>View_509_Mosaico</include>
 			<include>View_505_NebulaFlixSeasons</include>
 			<include>View_507_NebulaFlixSeasons2</include>
 			<include>View_506_NebulaFlixEpisodes</include>
